@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MemryBox — B2B Pitch Deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --violet: #7C3AED;
+    --violet-deep: #4C1D95;
+    --violet-dark: #1e0a3c;
+    --violet-light: #A78BFA;
+    --violet-muted: #C4B5FD;
+    --orange: #F97316;
+    --orange-light: #FDBA74;
+    --orange-glow: #FB923C;
+    --bg-dark: #0B0516;
+    --bg-slide: #110a22;
+    --text-primary: #F8F6FF;
+    --text-secondary: rgba(248,246,255,0.65);
+    --text-dim: rgba(248,246,255,0.4);
+    --surface: rgba(124,58,237,0.08);
+    --surface-border: rgba(124,58,237,0.15);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--bg-dark);
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Slide Container ── */
+  .deck {
+    width: 100%; height: 100%;
+    position: relative;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 80px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    pointer-events: none;
+    overflow-y: auto;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: all;
+  }
+
+  .slide.exit-up {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  /* ── Typography ── */
+  h1 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 3.8rem;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 2.8rem;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  .subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+    max-width: 680px;
+    line-height: 1.6;
+    margin-top: 16px;
+  }
+
+  .tagline {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 1.6rem;
+    color: var(--orange);
+    letter-spacing: -0.01em;
+  }
+
+  .accent { color: var(--orange); }
+  .violet { color: var(--violet-light); }
+  .dim { color: var(--text-dim); }
+
+  .badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .badge-live { background: #059669; color: white; }
+  .badge-roadmap { background: rgba(249,115,22,0.2); color: var(--orange); border: 1px solid rgba(249,115,22,0.3); }
+
+  /* ── Layout helpers ── */
+  .content-left {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .content-center {
+    align-items: center;
+    text-align: center;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 40px;
+  }
+
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 40px;
+  }
+
+  .grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 36px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    padding: 28px;
+    text-align: left;
+  }
+
+  .card h3 {
+    margin-bottom: 10px;
+  }
+
+  .card p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .card-icon {
+    font-size: 2rem;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 40px;
+  }
+
+  .flow-step {
+    flex: 1;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .flow-step .step-num {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 2rem;
+    color: var(--violet-light);
+    opacity: 0.4;
+  }
+
+  .flow-step h3 {
+    font-size: 1.1rem;
+    margin: 8px 0 6px;
+  }
+
+  .flow-step p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .flow-arrow {
+    font-size: 1.4rem;
+    color: var(--violet-muted);
+    flex-shrink: 0;
+    opacity: 0.5;
+  }
+
+  /* ── Stats bar ── */
+  .stats-row {
+    display: flex;
+    gap: 40px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-value {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 2.4rem;
+    color: var(--orange);
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+
+  /* ── Bullet lists ── */
+  .bullet-list {
+    list-style: none;
+    margin-top: 24px;
+    text-align: left;
+  }
+
+  .bullet-list li {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    padding: 8px 0;
+    padding-left: 28px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .bullet-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 16px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--violet-light);
+  }
+
+  .bullet-list.orange li::before {
+    background: var(--orange);
+  }
+
+  /* ── Competitive matrix ── */
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 16px;
+    max-width: 900px;
+    width: 100%;
+    margin-top: 36px;
+  }
+
+  .matrix-cell {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+
+  .matrix-cell.highlight {
+    background: rgba(124,58,237,0.15);
+    border-color: var(--violet);
+    box-shadow: 0 0 40px rgba(124,58,237,0.15);
+  }
+
+  .matrix-cell h3 { font-size: 1.15rem; margin-bottom: 8px; }
+  .matrix-cell p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.5; }
+
+  .matrix-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  /* ── Timeline ── */
+  .timeline {
+    display: flex;
+    gap: 0;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 40px;
+  }
+
+  .timeline-item {
+    flex: 1;
+    padding: 24px;
+    border-left: 3px solid var(--surface-border);
+    position: relative;
+  }
+
+  .timeline-item:first-child { border-left-color: var(--orange); }
+  .timeline-item:nth-child(2) { border-left-color: var(--violet-light); }
+  .timeline-item:nth-child(3) { border-left-color: var(--violet-muted); }
+  .timeline-item:nth-child(4) { border-left-color: var(--text-dim); }
+
+  .timeline-item .time-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+
+  .timeline-item:first-child .time-label { color: var(--orange); }
+  .timeline-item:nth-child(2) .time-label { color: var(--violet-light); }
+  .timeline-item:nth-child(3) .time-label { color: var(--violet-muted); }
+  .timeline-item:nth-child(4) .time-label { color: var(--text-dim); }
+
+  .timeline-item ul {
+    list-style: none;
+  }
+
+  .timeline-item li {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    padding: 4px 0;
+    line-height: 1.4;
+  }
+
+  /* ── Concentric circles (TAM/SAM/SOM) ── */
+  .tam-circles {
+    position: relative;
+    width: 420px;
+    height: 420px;
+    margin-top: 20px;
+  }
+
+  .tam-circle {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .tam-outer {
+    width: 420px; height: 420px;
+    background: rgba(124,58,237,0.06);
+    border: 1px solid rgba(124,58,237,0.12);
+    top: 0; left: 0;
+  }
+
+  .tam-mid {
+    width: 280px; height: 280px;
+    background: rgba(124,58,237,0.1);
+    border: 1px solid rgba(124,58,237,0.2);
+    top: 70px; left: 70px;
+  }
+
+  .tam-inner {
+    width: 150px; height: 150px;
+    background: rgba(249,115,22,0.15);
+    border: 2px solid var(--orange);
+    top: 135px; left: 135px;
+    box-shadow: 0 0 40px rgba(249,115,22,0.15);
+  }
+
+  .tam-label {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+  }
+
+  .tam-value {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* ── Two-col layout ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 32px;
+  }
+
+  .two-col-wide {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 60px;
+    align-items: start;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 32px;
+  }
+
+  /* ── Pipeline diagram ── */
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    max-width: 1000px;
+    margin-top: 32px;
+  }
+
+  .pipeline-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pipeline-row .pipe-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-dim);
+    width: 100px;
+    flex-shrink: 0;
+    text-align: right;
+    padding-right: 12px;
+  }
+
+  .pipe-node {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    flex: 1;
+    text-align: center;
+  }
+
+  .pipe-arrow {
+    color: var(--violet-muted);
+    opacity: 0.5;
+    flex-shrink: 0;
+  }
+
+  /* ── Slide-specific backgrounds ── */
+  .slide-title {
+    background: radial-gradient(ellipse at 30% 50%, rgba(124,58,237,0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(249,115,22,0.06) 0%, transparent 50%),
+                var(--bg-dark);
+  }
+
+  .slide-moment {
+    background: radial-gradient(ellipse at 50% 50%, rgba(249,115,22,0.08) 0%, transparent 60%),
+                var(--bg-dark);
+  }
+
+  .slide-solution {
+    background: radial-gradient(ellipse at 60% 30%, rgba(124,58,237,0.1) 0%, transparent 50%),
+                var(--bg-dark);
+  }
+
+  .slide-dark {
+    background: var(--bg-dark);
+  }
+
+  /* ── Nav controls ── */
+  .nav-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    background: rgba(11,5,22,0.85);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--surface-border);
+    z-index: 100;
+    font-size: 0.8rem;
+  }
+
+  .nav-brand {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 0.02em;
+  }
+
+  .nav-progress {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .nav-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--surface-border);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .nav-dot.active {
+    background: var(--violet-light);
+    width: 20px;
+    border-radius: 3px;
+  }
+
+  .nav-counter {
+    color: var(--text-dim);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .nav-keys {
+    color: var(--text-dim);
+    font-size: 0.75rem;
+  }
+
+  .nav-keys kbd {
+    display: inline-block;
+    padding: 2px 6px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 0.7rem;
+    margin: 0 1px;
+  }
+
+  /* ── Screenshot mockups ── */
+  .phone-mockup {
+    width: 220px;
+    height: 440px;
+    border-radius: 28px;
+    border: 3px solid rgba(255,255,255,0.1);
+    overflow: hidden;
+    background: #111;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    flex-shrink: 0;
+  }
+
+  .phone-mockup img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .screenshots-row {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    justify-content: center;
+    margin-top: 32px;
+  }
+
+  /* ── Quote slide ── */
+  .big-quote {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: 2.6rem;
+    font-style: italic;
+    line-height: 1.3;
+    max-width: 800px;
+    text-align: center;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  .big-quote::before {
+    content: open-quote;
+    color: var(--orange);
+    font-size: 4rem;
+    line-height: 0;
+    vertical-align: -0.3em;
+    margin-right: 4px;
+  }
+
+  .big-quote::after {
+    content: close-quote;
+    color: var(--orange);
+    font-size: 4rem;
+    line-height: 0;
+    vertical-align: -0.3em;
+    margin-left: 4px;
+  }
+
+  /* ── Callout box ── */
+  .callout {
+    background: rgba(249,115,22,0.08);
+    border: 1px solid rgba(249,115,22,0.2);
+    border-radius: 12px;
+    padding: 20px 28px;
+    margin-top: 24px;
+    max-width: 800px;
+  }
+
+  .callout p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.5;
+  }
+
+  .callout strong { color: var(--orange); }
+
+  /* ── Pricing columns ── */
+  .pricing-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    width: 100%;
+    max-width: 900px;
+    margin-top: 36px;
+  }
+
+  .pricing-col {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .pricing-col h3 {
+    margin-bottom: 20px;
+  }
+
+  .pricing-col li {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    padding: 6px 0 6px 28px;
+    line-height: 1.5;
+    position: relative;
+  }
+  
+  .pricing-col .bullet-list li::before {
+    top: 14px;
+  }
+
+  .pricing-col.primary {
+    border-color: var(--violet);
+    background: rgba(124,58,237,0.1);
+  }
+
+  /* ── Contact slide ── */
+  .contact-info {
+    text-align: center;
+    margin-top: 24px;
+  }
+
+  .contact-info a {
+    color: var(--violet-light);
+    text-decoration: none;
+  }
+
+  .contact-info p {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    padding: 6px 0;
+    line-height: 1.6;
+  }
+
+  /* ── Trigger platform grid ── */
+  .trigger-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 1100px;
+    margin-top: 32px;
+  }
+
+  .trigger-card {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 14px;
+    padding: 22px 20px;
+    text-align: left;
+  }
+
+  .trigger-card h3 {
+    font-size: 1.05rem;
+    margin-bottom: 6px;
+  }
+
+  .trigger-card p {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .trigger-card .client-type {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .trigger-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+  }
+
+  .trigger-pill {
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+
+  .pill-object { background: rgba(124,58,237,0.2); color: var(--violet-light); }
+  .pill-viewfinder { background: rgba(99,102,241,0.2); color: #A5B4FC; }
+  .pill-location { background: rgba(6,182,212,0.2); color: #67E8F9; }
+  .pill-melody { background: rgba(249,115,22,0.2); color: var(--orange-light); }
+  .pill-qr { background: rgba(255,255,255,0.06); color: var(--text-dim); }
+
+  @media (max-width: 900px) {
+    .trigger-grid { grid-template-columns: 1fr; }
+  }
+
+  .closing-tagline {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 1.3rem;
+    color: var(--orange);
+    margin-top: 32px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── B2B pivot banner ── */
+  .pivot-banner {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(249,115,22,0.1);
+    border: 1px solid rgba(249,115,22,0.25);
+    border-radius: 24px;
+    padding: 6px 18px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 20px;
+  }
+
+  /* ── Tech stack pills ── */
+  .tech-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .tech-pill {
+    padding: 6px 14px;
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 20px;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .slide { padding: 40px 32px; }
+    h1 { font-size: 2.6rem; }
+    h2 { font-size: 2rem; }
+    .grid-2, .grid-3, .two-col, .two-col-wide, .pricing-cols { grid-template-columns: 1fr; }
+    .flow-row { flex-direction: column; }
+    .flow-arrow { transform: rotate(90deg); }
+    .timeline { flex-direction: column; }
+    .tam-circles { transform: scale(0.7); }
+    .matrix { grid-template-columns: 1fr; }
+    .big-quote { font-size: 1.8rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 1: TITLE -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-title content-center active" data-slide="0">
+    <div class="pivot-banner">B2B Platform</div>
+    <h1 style="font-size:4.2rem;">MemryBox</h1>
+    <p class="tagline" style="margin-top:12px;">Engagement Infrastructure.</p>
+    <p class="subtitle" style="margin-top:24px; max-width:620px;">Transform objects, locations, time, and actions into customer engagement opportunities — with data to prove it.</p>
+    <div style="margin-top:40px; color:var(--text-dim); font-size:0.9rem;">
+      <span style="color:var(--text-secondary);">Marcus Rein</span> &middot; Founder &middot; memrybox.co &middot; February 2026
+    </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 2: THE MOMENT -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-moment content-center" data-slide="1">
+    <p class="big-quote">What if physical experiences could be a password?</p>
+    <p class="subtitle" style="margin-top:32px; font-size:1rem; max-width:700px;">
+      Being somewhere. Holding something. Singing a melody. Shaking your phone at the right moment. These become keys that unlock exclusive content — proof you were there, access no one else gets.
+    </p>
+  </div>
+
+  
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 3: THE PROBLEM -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="2">
+    <h2>$128B Spent on Experiences.<br><span class="accent">Visibility Ends at the Gate.</span></h2>
+    <div class="grid-3" style="margin-top:40px;">
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">📍</span>
+        <h3>On-Site Engagement is a Black Box</h3>
+        <p>Which activations are working? What's driving foot traffic? You're flying blind during the event.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">📉</span>
+        <h3>Long-Tail Engagement Disappears</h3>
+        <p>The event ends, and so does your visibility. No data on post-event engagement with your brand.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">🔢</span>
+        <h3>Sponsors Want Proof, Not Promises</h3>
+        <p>Impressions and foot traffic estimates don't cut it anymore. Sponsors need verified engagement data.</p>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:28px;">
+      <p><strong>The result:</strong> On-site and long-tail engagement metrics become actionable data points — for you and your sponsors.</p>
+    </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 4: THE SOLUTION -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-solution content-center" data-slide="3">
+    <h2>Nine Gates. <span class="accent">Composable.</span><br><span class="violet">Zero Hardware.</span></h2>
+    <p class="subtitle" style="font-size:0.95rem; margin-top:8px;">Each gate measures and rewards engagement — customizable per event, per customer, per moment.</p>
+    <div style="display:grid; grid-template-columns: repeat(5, 1fr); gap:14px; margin-top:28px;">
+      <div class="card" style="text-align:center; padding:18px 10px;">
+        <span class="card-icon" style="font-size:1.6rem;">📷</span>
+        <h3 style="font-size:1rem;">Object AI</h3>
+        <p style="font-size:0.75rem;">Point at any object. AI recognizes it.</p>
+        <div style="margin-top:6px;"><span class="badge badge-live">Live</span></div>
+      </div>
+      <div class="card" style="text-align:center; padding:18px 10px;">
+        <span class="card-icon" style="font-size:1.6rem;">🎥</span>
+        <h3 style="font-size:1rem;">Viewfinder</h3>
+        <p style="font-size:0.75rem;">Align camera with a specific view.</p>
+        <div style="margin-top:6px;"><span class="badge badge-live">Live</span></div>
+      </div>
+      <div class="card" style="text-align:center; padding:18px 10px;">
+        <span class="card-icon" style="font-size:1.6rem;">📍</span>
+        <h3 style="font-size:1rem;">Location</h3>
+        <p style="font-size:0.75rem;">GPS geofence + optional radius.</p>
+        <div style="margin-top:6px;"><span class="badge badge-live">Live</span></div>
+      </div>
+      <div class="card" style="text-align:center; padding:18px 10px;">
+        <span class="card-icon" style="font-size:1.6rem;">🎵</span>
+        <h3 style="font-size:1rem;">Melody</h3>
+        <p style="font-size:0.75rem;">Hum or sing to unlock.</p>
+        <div style="margin-top:6px;"><span class="badge badge-live">Live</span></div>
+      </div>
+      <div class="card" style="text-align:center; padding:18px 10px;">
+        <span class="card-icon" style="font-size:1.6rem;">📅</span>
+        <h3 style="font-size:1rem;">Date/Time</h3>
+        <p style="font-size:0.75rem;">Unlock during specific windows.</p>
+        <div style="margin-top:6px;"><span class="badge badge-live">Live</span></div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:14px; margin-top:14px; max-width:880px;">
+      <div class="card" style="text-align:center; padding:18px 10px;">
+        <span class="card-icon" style="font-size:1.6rem;">📳</span>
+        <h3 style="font-size:1rem;">Shake</h3>
+        <p style="font-size:0.75rem;">Physical gesture detection.</p>
+        <div style="margin-top:6px;"><span class="badge badge-live">Live</span></div>
+      </div>
+      <div class="card" style="text-align:center; padding:18px 10px;">
+        <span class="card-icon" style="font-size:1.6rem;">📡</span>
+        <h3 style="font-size:1rem;">Beacon</h3>
+        <p style="font-size:0.75rem;">NFC tap or Bluetooth proximity.</p>
+        <div style="margin-top:6px;"><span class="badge badge-roadmap">Roadmap</span></div>
+      </div>
+      <div class="card" style="text-align:center; padding:18px 10px;">
+        <span class="card-icon" style="font-size:1.6rem;">👥</span>
+        <h3 style="font-size:1rem;">Group</h3>
+        <p style="font-size:0.75rem;">Requires N people together.</p>
+        <div style="margin-top:6px;"><span class="badge badge-roadmap">Roadmap</span></div>
+      </div>
+      <div class="card" style="text-align:center; padding:18px 10px;">
+        <span class="card-icon" style="font-size:1.6rem; opacity:0.5;">⬛</span>
+        <h3 style="font-size:1rem; opacity:0.6;">QR Code</h3>
+        <p style="font-size:0.75rem; opacity:0.5;">Traditional fallback.</p>
+        <div style="margin-top:6px;"><span class="badge" style="background:rgba(255,255,255,0.05); color:var(--text-dim);">Fallback</span></div>
+      </div>
+    </div>
+    <div class="callout" style="margin-top:20px;">
+      <p><strong>Composable logic:</strong> Chain gates with <strong>AND</strong>, <strong>OR</strong>, or <strong>SEQUENCE</strong>. Every gate passed = a data point captured. Reward loyal behavior, measure what drives engagement, customize the experience for each audience.</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 5: SDK INFRASTRUCTURE -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="4">
+    <h2>SDK That <span class="accent">Plugs Into</span> Your App</h2>
+    <p class="subtitle" style="font-size:1.05rem;">We're not replacing your app — we're adding physical unlock capabilities to it.</p>
+    
+    <div style="display:flex; align-items:center; justify-content:center; gap:16px; margin-top:32px;">
+      <div style="padding:16px 24px; background:var(--surface); border:1px solid var(--surface-border); border-radius:12px; text-align:center;">
+        <p style="font-size:1.1rem; color:var(--text-primary);">Your App</p>
+      </div>
+      <span style="font-size:1.5rem; color:var(--violet-muted);">+</span>
+      <div style="padding:16px 24px; background:rgba(249,115,22,0.1); border:2px solid var(--orange); border-radius:12px; text-align:center;">
+        <p style="font-size:1.1rem; color:var(--orange); font-weight:600;">MemryBox SDK</p>
+      </div>
+      <span style="font-size:1.5rem; color:var(--violet-muted);">=</span>
+      <div style="padding:16px 24px; background:rgba(124,58,237,0.15); border:1px solid var(--violet); border-radius:12px; text-align:center;">
+        <p style="font-size:1.1rem; color:var(--violet-light);">Physical Unlock Superpowers</p>
+      </div>
+    </div>
+    
+    <div class="grid-3" style="margin-top:32px; max-width:950px;">
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">🔌</span>
+        <h3>Drop-In Integration</h3>
+        <p>React SDK, REST API, webhooks. Add gates to your existing app in days, not months.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">🎨</span>
+        <h3>Your Brand, Your UX</h3>
+        <p>White-label everything. Users never see "MemryBox" — just your seamless experience.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">📊</span>
+        <h3>Your Data Dashboard</h3>
+        <p>Real-time analytics, sponsor reports, engagement metrics — all in your admin panel.</p>
+      </div>
+    </div>
+    
+    <div class="callout" style="margin-top:24px;">
+      <p><strong>Keep what works.</strong> You've invested in your app. MemryBox adds physical engagement without replacing anything you've built.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: CONFIGURABLE GATE PLATFORM -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="5">
+    <h2>A Configurable <span class="accent">Gate Platform</span></h2>
+    <p class="subtitle" style="font-size:0.95rem; margin-top:10px;">Every client picks the gates that fit their product. A festival chains 5 gates in sequence. A wine brand uses one. The platform adapts.</p>
+
+    <div class="trigger-grid">
+      <div class="trigger-card">
+        <span class="client-type">Music Festival</span>
+        <h3>Coachella</h3>
+        <p>Scan your <strong style="color:var(--text-primary);">wristband</strong> (Object) → be at <strong style="color:var(--text-primary);">main stage</strong> (Location) → during <strong style="color:var(--text-primary);">headliner set</strong> (Date/Time) → <strong style="color:var(--text-primary);">sing the anthem</strong> (Melody) = unlock exclusive artist content.</p>
+        <div class="trigger-pills">
+          <span class="trigger-pill pill-object">Object AI</span>
+          <span class="trigger-pill pill-location">Location</span>
+          <span class="trigger-pill pill-melody">Melody</span>
+          <span class="trigger-pill" style="background:rgba(168,85,247,0.2); color:#C4B5FD;">Date/Time</span>
+        </div>
+      </div>
+
+      <div class="trigger-card">
+        <span class="client-type">Wine & Spirits</span>
+        <h3>Napa Valley Vineyard</h3>
+        <p>Scan the <strong style="color:var(--text-primary);">physical bottle</strong> at home → winemaker video, tasting notes, vineyard photos. One gate, lifetime engagement.</p>
+        <div class="trigger-pills">
+          <span class="trigger-pill pill-object">Object AI</span>
+        </div>
+      </div>
+
+      <div class="trigger-card">
+        <span class="client-type">Sneaker Drop</span>
+        <h3>Limited-Edition Collab</h3>
+        <p>Scan the <strong style="color:var(--text-primary);">shoe</strong> (Object) + hold box up to the <strong style="color:var(--text-primary);">pop-up mural</strong> (Viewfinder) = claim digital collectible. AND logic requires both.</p>
+        <div class="trigger-pills">
+          <span class="trigger-pill pill-object">Object AI</span>
+          <span class="trigger-pill pill-viewfinder">Viewfinder</span>
+        </div>
+      </div>
+
+      <div class="trigger-card">
+        <span class="client-type">Sports Team</span>
+        <h3>NFL Franchise</h3>
+        <p>60K fans <strong style="color:var(--text-primary);">shake phones together</strong> (Shake) while <strong style="color:var(--text-primary);">singing the fight song</strong> (Melody) at halftime → unlock exclusive poster.</p>
+        <div class="trigger-pills">
+          <span class="trigger-pill pill-melody">Melody</span>
+          <span class="trigger-pill" style="background:rgba(34,197,94,0.2); color:#86EFAC;">Shake</span>
+        </div>
+      </div>
+
+      <div class="trigger-card">
+        <span class="client-type">Luxury Hotel</span>
+        <h3>Boutique Chain</h3>
+        <p><strong style="color:var(--text-primary);">Tap your room key</strong> (Beacon) OR walk into your <strong style="color:var(--text-primary);">room</strong> (Location) → personalized welcome, neighborhood guide. OR logic = either works.</p>
+        <div class="trigger-pills">
+          <span class="trigger-pill pill-location">Location</span>
+          <span class="trigger-pill" style="background:rgba(59,130,246,0.2); color:#93C5FD;">Beacon</span>
+        </div>
+      </div>
+
+      <div class="trigger-card">
+        <span class="client-type">Consumer Brand</span>
+        <h3>Cereal Promo</h3>
+        <p>Kids <strong style="color:var(--text-primary);">sing the jingle</strong> (Melody) + <strong style="color:var(--text-primary);">shake the box</strong> (Shake) → unlock mini-game. Fun, physical, zero hardware.</p>
+        <div class="trigger-pills">
+          <span class="trigger-pill pill-melody">Melody</span>
+          <span class="trigger-pill" style="background:rgba(34,197,94,0.2); color:#86EFAC;">Shake</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:24px;">
+      <p><strong>Composable logic:</strong> Gates combine with <strong>AND</strong> (all required), <strong>OR</strong> (any one), or <strong>SEQUENCE</strong> (in order). A wine brand uses 1 gate. A festival chains 5. The platform adapts to the experience.</p>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: HOW IT WORKS -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="6">
+    <h2>How It Works</h2>
+    <p class="subtitle">Four steps. Thirty minutes. Infinite memories.</p>
+    <div class="flow-row">
+      <div class="flow-step">
+        <div class="step-num">01</div>
+        <h3>Capture</h3>
+        <p>Take 5 photos from different angles</p>
+      </div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">
+        <div class="step-num">02</div>
+        <h3>Train</h3>
+        <p>AI learns the object (~30 min)</p>
+      </div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">
+        <div class="step-num">03</div>
+        <h3>Attach</h3>
+        <p>Upload photos, videos, audio, notes</p>
+      </div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">
+        <div class="step-num">04</div>
+        <h3>Scan</h3>
+        <p>Anyone scans &rarr; content unlocked</p>
+      </div>
+  </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 8: LIVE PRODUCT -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="7">
+    <div class="pivot-banner">Proven B2C &rarr; Ready for B2B</div>
+    <h2>This Is Not a Prototype.<br><span class="accent">This Is Live.</span></h2>
+    <p class="subtitle">Production app at <span style="color:var(--violet-light);">memrybox.co</span> — built solo, battle-tested with real users.</p>
+    <div class="stats-row" style="justify-content: center;">
+      <div class="stat">
+        <div class="stat-value">9/10</div>
+        <div class="stat-label">Security Audit</div>
+  </div>
+  </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 9: YOUR DASHBOARD -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="9">
+    <h2>What <span class="accent">You</span> Control</h2>
+    <p class="subtitle" style="font-size:0.95rem;">Full admin dashboard for managing experiences, content, and analytics.</p>
+    
+    <div class="grid-2" style="margin-top:32px; max-width:900px;">
+      <div class="card" style="text-align:left;">
+        <h3 style="color:var(--orange); margin-bottom:12px;">🎛️ Experience Builder</h3>
+        <ul style="list-style:none; font-size:0.9rem; color:var(--text-secondary);">
+          <li style="padding:4px 0;">✓ Drag-and-drop gate configuration</li>
+          <li style="padding:4px 0;">✓ Composable logic (AND/OR/SEQUENCE)</li>
+          <li style="padding:4px 0;">✓ Bulk content assignment</li>
+          <li style="padding:4px 0;">✓ Preview before publish</li>
+        </ul>
+      </div>
+      <div class="card" style="text-align:left;">
+        <h3 style="color:var(--violet-light); margin-bottom:12px;">📊 Real-Time Analytics</h3>
+        <ul style="list-style:none; font-size:0.9rem; color:var(--text-secondary);">
+          <li style="padding:4px 0;">✓ Live scan counts + engagement</li>
+          <li style="padding:4px 0;">✓ Sponsor attribution reports</li>
+          <li style="padding:4px 0;">✓ Heatmaps by time/location</li>
+          <li style="padding:4px 0;">✓ Export for stakeholders</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="callout" style="margin-top:24px;">
+      <p><strong>Live demo available:</strong> See the full platform at <span style="color:var(--violet-light);">memrybox.co</span> — we can walk you through it anytime.</p>
+    </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 11: DATA NETWORK ACCESS -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="10">
+    <h2>First-Party <span class="accent">Data Network</span></h2>
+    <p class="subtitle" style="font-size:1rem;">Every scan generates engagement data you own — not Facebook, not Google. You.</p>
+    
+    <div style="background:linear-gradient(135deg, rgba(124,58,237,0.15), rgba(249,115,22,0.1)); border:2px solid var(--violet); border-radius:16px; padding:24px 32px; margin-top:32px; max-width:700px; text-align:center;">
+      <h3 style="font-size:1.8rem; margin-bottom:8px;"><span style="color:var(--orange);">MemryScore</span>™</h3>
+      <p style="font-size:1.05rem; color:var(--text-secondary); line-height:1.5;">A standardized engagement metric across all physical touchpoints — comparable across events, sponsors, and campaigns. The industry benchmark for measuring real-world activation.</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:28px;">
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">📊</span>
+        <h3>Real-Time Analytics</h3>
+        <p>See exactly who scanned, when, where, and what content they engaged with. Minute-by-minute during your event.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">🎯</span>
+        <h3>Sponsor Attribution</h3>
+        <p>Prove ROI to sponsors with verified physical engagement — not impressions, not clicks. Actual scans at their activation.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <span class="card-icon">🔄</span>
+        <h3>Cross-Event Intelligence</h3>
+        <p>Track attendee behavior across multiple events. Understand your superfans. Personalize future experiences.</p>
+      </div>
+    </div>
+    
+    <div style="display:flex; gap:24px; margin-top:32px; max-width:800px;">
+      <div style="flex:1; text-align:center; padding:20px; background:var(--surface); border:1px solid var(--surface-border); border-radius:12px;">
+        <div style="font-size:2rem; font-weight:800; color:var(--orange);">🔐</div>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:8px;"><strong style="color:var(--text-primary);">Exclusive Access:</strong> Content requires physical scan — can't be shared via link. Guaranteed in-person engagement.</p>
+      </div>
+      <div style="flex:1; text-align:center; padding:20px; background:var(--surface); border:1px solid var(--surface-border); border-radius:12px;">
+        <div style="font-size:2rem; font-weight:800; color:var(--orange);">⚡</div>
+        <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:8px;"><strong style="color:var(--text-primary);">Zero Hardware:</strong> No NFC chips, no QR codes, no AR markers. The object itself is the key.</p>
+      </div>
+    </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 12: LONG-TAIL ENGAGEMENT -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="11">
+    <h2>Gates Create <span class="accent">Evidence.</span><br>Evidence Powers <span class="violet">Rewards.</span></h2>
+    <p class="subtitle" style="font-size:0.95rem; margin-top:8px;">See what your fans will do — then reward them for it. You design the structure.</p>
+    
+    <div class="flow-row" style="margin-top:32px;">
+      <div class="flow-step">
+        <div class="step-num">01</div>
+        <h3>Gated Achievements</h3>
+        <p>On-site actions: scans, locations, melodies, gestures</p>
+      </div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">
+        <div class="step-num">02</div>
+        <h3>Engagement Evidence</h3>
+        <p>Proof of who did what, when, where</p>
+      </div>
+      <span class="flow-arrow">&rarr;</span>
+      <div class="flow-step">
+        <div class="step-num">03</div>
+        <h3>Your Reward Structure</h3>
+        <p>Plug into existing programs or design new</p>
+      </div>
+    </div>
+    
+    <div class="grid-2" style="margin-top:32px; max-width:900px;">
+      <div class="card" style="text-align:left;">
+        <h3 style="color:var(--orange); margin-bottom:12px;">🎯 Immediate Rewards (On-Site)</h3>
+        <ul style="list-style:none; font-size:0.9rem; color:var(--text-secondary);">
+          <li style="padding:4px 0;">✓ Exclusive content unlocks</li>
+          <li style="padding:4px 0;">✓ Digital collectibles & badges</li>
+          <li style="padding:4px 0;">✓ Sponsor offers & discounts</li>
+          <li style="padding:4px 0;">✓ VIP access upgrades</li>
+        </ul>
+      </div>
+      <div class="card" style="text-align:left;">
+        <h3 style="color:var(--violet-light); margin-bottom:12px;">🔄 Long-Tail Engagement Groups</h3>
+        <ul style="list-style:none; font-size:0.9rem; color:var(--text-secondary);">
+          <li style="padding:4px 0;">✓ Priority access to future events</li>
+          <li style="padding:4px 0;">✓ Inner circle communities</li>
+          <li style="padding:4px 0;">✓ Loyalty program qualification</li>
+          <li style="padding:4px 0;">✓ Ambassador & governance tracks</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="callout" style="margin-top:24px;">
+      <p><strong>You decide the depth.</strong> Light commitment? Content drops + badges. Full commitment? Private communities, governance rights, real-world access. The platform adapts to your strategy — and shows you what your loyalists are willing to do.</p>
+    </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 13: WHY FESTIVALS -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-left" data-slide="12">
+
+    <h2>Why Music Festivals First</h2>
+    <div class="two-col" style="margin-top:28px;">
+      <div>
+        <ul class="bullet-list orange">
+          <li><strong style="color:var(--text-primary);">Universal artifact:</strong> every attendee already gets a wristband — no hardware to add</li>
+          <li><strong style="color:var(--text-primary);">Emotional peak:</strong> people desperately want to remember festivals</li>
+          <li><strong style="color:var(--text-primary);">Sponsor demand:</strong> brands pay for measurable digital engagement beyond logo placement</li>
+          <li><strong style="color:var(--text-primary);">Concentrated market:</strong> ~50 production companies control major US festivals</li>
+          <li><strong style="color:var(--text-primary);">Seasonal rhythm:</strong> clear, predictable sales cycles</li>
+          <li><strong style="color:var(--text-primary);">Exclusivity built in:</strong> content requires physical scan — no links, no forwarding, guaranteed in-person engagement</li>
+          <li><strong style="color:var(--text-primary);">Gate composition:</strong> chain multiple gates (Object + Location + Melody) for layered, unforgettable unlock moments</li>
+        </ul>
+      </div>
+      <div class="callout" style="margin-top:0;">
+        <p style="font-size:1rem;"><strong>Coachella 2027 scenario:</strong></p>
+        <p style="margin-top:8px;">250,000 wristbands. Each one unlocks: artist video messages, your photos from each stage, sponsor experiences, a collaborative memory wall with everyone who attended.</p>
+        <p style="margin-top:8px;">That sponsor can now <strong>measure exactly how many people engaged</strong> with their content.</p>
+      </div>
+  </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 14: BUSINESS MODEL -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="13">
+    <h2>How MemryBox Makes Money</h2>
+    <div class="pricing-cols">
+      <div class="pricing-col primary">
+        <h3>Per-Event Pricing <span class="dim" style="font-size:0.8rem; font-weight:400;">— Launch Model</span></h3>
+        <ul class="bullet-list">
+          <li><strong style="color:var(--text-primary);">Platform fee</strong> per event for setup + support</li>
+          <li><strong style="color:var(--text-primary);">Per-object fee</strong> that scales with event size</li>
+          <li><strong style="color:var(--text-primary);">Analytics add-on</strong> for sponsor engagement reporting</li>
+        </ul>
+        <div class="callout" style="margin-top:16px; padding:14px 18px;">
+          <p><strong>Pilot program:</strong> First event at cost in exchange for a detailed case study.</p>
+        </div>
+      </div>
+      <div class="pricing-col">
+        <h3>Future: SDK Licensing <span class="dim" style="font-size:0.8rem; font-weight:400;">— Scale Model</span></h3>
+        <ul class="bullet-list">
+          <li><strong style="color:var(--text-primary);">Monthly SaaS fee</strong> for dashboard + API access</li>
+          <li><strong style="color:var(--text-primary);">Per-scan pricing</strong> usage-based as volume grows</li>
+          <li><strong style="color:var(--text-primary);">Enterprise tiers</strong> with dedicated support + SLAs</li>
+        </ul>
+        <div style="margin-top:16px; padding:14px 18px; background:var(--surface); border-radius:8px;">
+          <p style="font-size:0.85rem; color:var(--text-dim);">Land with services → Expand with software</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 15: OPERATIONS TIMELINE -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="14">
+    <h2>White-Glove Operations <span class="accent">Timeline</span></h2>
+    <p class="subtitle" style="font-size:0.95rem;">I handle everything — you focus on your event.</p>
+    
+    <div class="timeline" style="margin-top:32px;">
+      <div class="timeline-item">
+        <div class="time-label">Pre-Event (Remote)</div>
+        <ul>
+          <li><strong style="color:var(--text-primary);">Week 1:</strong> Kickoff call — scope gates, content strategy, sponsor requirements</li>
+          <li><strong style="color:var(--text-primary);">Week 2-3:</strong> Asset collection — wristband samples, artist content, sponsor assets</li>
+          <li><strong style="color:var(--text-primary);">Week 4:</strong> Platform setup — train AI on objects, configure gates, build experiences</li>
+          <li><strong style="color:var(--text-primary);">Week 5:</strong> Testing & QA — end-to-end validation, staff training materials</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">On-Site Setup</div>
+        <ul>
+          <li><strong style="color:var(--text-primary);">Day -1:</strong> Arrive on-site, hardware check, network validation</li>
+          <li><strong style="color:var(--text-primary);">Morning:</strong> Staff training — how to demo, troubleshooting basics</li>
+          <li><strong style="color:var(--text-primary);">Afternoon:</strong> Final testing with actual wristbands + venue locations</li>
+          <li><strong style="color:var(--text-primary);">Signage:</strong> Deploy QR fallbacks at key locations</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">During Event</div>
+        <ul>
+          <li><strong style="color:var(--text-primary);">Live dashboard:</strong> Real-time scan analytics, engagement metrics</li>
+          <li><strong style="color:var(--text-primary);">On-call support:</strong> Available for troubleshooting throughout event</li>
+          <li><strong style="color:var(--text-primary);">Content updates:</strong> Push new content live (surprise drops, winner announcements)</li>
+          <li><strong style="color:var(--text-primary);">Sponsor reports:</strong> Real-time engagement data for sponsors</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">Post-Event</div>
+        <ul>
+          <li><strong style="color:var(--text-primary);">Day +1:</strong> Final analytics export, sponsor engagement reports</li>
+          <li><strong style="color:var(--text-primary);">Week +1:</strong> Case study draft, user feedback summary</li>
+          <li><strong style="color:var(--text-primary);">Ongoing:</strong> Content stays live — attendees scan wristbands for months</li>
+          <li><strong style="color:var(--text-primary);">Renewal:</strong> Planning call for next year's event</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="callout" style="margin-top:24px;">
+      <p><strong>First pilot:</strong> I'm on-site the entire event. Full white-glove. You get the case study, I get the learnings. After that: remote setup + on-call support as the standard model.</p>
+    </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 16: ROADMAP -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-dark content-center" data-slide="15">
+    <h2>Roadmap</h2>
+    <p class="subtitle" style="font-size:0.95rem;">The hard technology is built. What remains is product packaging for B2B.</p>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="time-label">Now (Live)</div>
+        <ul>
+          <li>B2C app in production</li>
+          <li>9 gate types with AND/OR/SEQUENCE composition</li>
+          <li>Admin dashboard with drag-drop builder</li>
+          <li>Full multimedia + encrypted storage</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">+3 Months</div>
+        <ul>
+          <li>First festival pilot</li>
+          <li>Multi-tenant white-label</li>
+          <li>Bulk object registration</li>
+          <li>Beacon gate (NFC/Bluetooth)</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">+6 Months</div>
+        <ul>
+          <li>Group gate (N people together)</li>
+          <li>Sponsor analytics dashboard</li>
+          <li>API for integrations</li>
+          <li>3–5 paying clients</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <div class="time-label">+12 Months</div>
+        <ul>
+          <li>5–10 paying festival clients</li>
+          <li>Theme park pilot</li>
+          <li>Advanced analytics</li>
+          <li>Hire: Sales, Design, Engineering</li>
+        </ul>
+      </div>
+  </div>
+  </div>
+
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 16: TRUST & SECURITY -->
+  <!-- ══════════════════════════════════════════════════════ -->
+    <div class="slide slide-dark content-center" data-slide="15">
+    <h2>Built for <span class="accent">Enterprise Trust</span></h2>
+    <p class="subtitle">Production-ready infrastructure you can rely on.</p>
+    
+    <div class="grid-3" style="margin-top:36px;">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.5rem; font-weight:800; color:var(--orange);">9/10</div>
+        <h3 style="margin-top:8px;">Security Audit</h3>
+        <p>JWT auth, encrypted storage (AES-256), rate limiting, signed URLs. Built with enterprise standards from day one.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.5rem;">🔐</div>
+        <h3 style="margin-top:8px;">Data You Own</h3>
+        <p>Your engagement data stays yours. No third-party sharing. Full GDPR/CCPA compliance ready.</p>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:2.5rem;">⚡</div>
+        <h3 style="margin-top:8px;">Live in Production</h3>
+        <p>Not a prototype. Real users, real scans, real data. Battle-tested at memrybox.co.</p>
+      </div>
+    </div>
+    
+    <div class="callout" style="margin-top:32px;">
+      <p><strong>White-glove support:</strong> For your first pilot, you get direct access to the founder. On-site support available. We succeed when you succeed.</p>
+    </div>
+  </div>
+
+  
+<!-- ══════════════════════════════════════════════════════ -->
+  <!-- SLIDE 18: CONTACT -->
+  <!-- ══════════════════════════════════════════════════════ -->
+  <div class="slide slide-title content-center" data-slide="17">
+    <h1 style="font-size:3.4rem;">Let's Connect</h1>
+    <div class="contact-info">
+      <p style="font-size:1.4rem; color:var(--text-primary); font-weight:600;">Marcus Rein</p>
+      <p>Founder, MemryBox</p>
+      <p style="margin-top:12px;"><a href="mailto:marcus.rein@gmail.com" style="color:var(--violet-light);">marcus.rein@gmail.com</a></p>
+      <p><span style="color:var(--text-secondary);">831.331.6865</span></p>
+      <p style="margin-top:4px;"><a href="https://memrybox.co" style="color:var(--violet-light);">memrybox.co</a></p>
+    </div>
+    <div class="closing-tagline" style="margin-top:48px;">The object is the key.</div>
+    <p style="margin-top:40px; color:var(--text-dim); font-size:0.85rem;">
+      Open memrybox.co on your phone right now — you can create a MemryBox in 2 minutes.
+    </p>
+  </div>
+
+</div>
+
+
+
+</div>
+
+<!-- ── Navigation Bar ── -->
+<div class="nav-bar">
+  <span class="nav-brand">MemryBox &middot; B2B</span>
+  <div class="nav-progress" id="navDots"></div>
+  <span class="nav-counter"><span id="currentSlide">1</span> / <span id="totalSlides">17</span></span>
+  <span class="nav-keys"><kbd>&larr;</kbd> <kbd>&rarr;</kbd> or <kbd>Space</kbd></span>
+</div>
+
+<script>
+(function() {
+  const slides = document.querySelectorAll('.slide');
+  const totalSlides = slides.length;
+  let current = 0;
+
+  // Build nav dots
+  const dotsContainer = document.getElementById('navDots');
+  for (let i = 0; i < totalSlides; i++) {
+    const dot = document.createElement('div');
+    dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+    dot.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(dot);
+  }
+
+  function goTo(n) {
+    if (n < 0 || n >= totalSlides || n === current) return;
+    const direction = n > current ? 1 : -1;
+
+    slides[current].classList.remove('active');
+    if (direction > 0) {
+      slides[current].classList.add('exit-up');
+    }
+
+    current = n;
+
+    // Clean up exit classes
+    setTimeout(() => {
+      slides.forEach(s => s.classList.remove('exit-up'));
+    }, 500);
+
+    slides[current].classList.add('active');
+
+    // Update dots
+    dotsContainer.querySelectorAll('.nav-dot').forEach((d, i) => {
+      d.classList.toggle('active', i === current);
+    });
+
+    document.getElementById('currentSlide').textContent = current + 1;
+  }
+
+  function next() { goTo(current + 1); }
+  function prev() { goTo(current - 1); }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'ArrowDown') {
+      e.preventDefault();
+      next();
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      prev();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      goTo(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      goTo(totalSlides - 1);
+    }
+  });
+
+  // Touch support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', (e) => { touchStartX = e.touches[0].clientX; });
+  document.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) {
+      diff > 0 ? next() : prev();
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

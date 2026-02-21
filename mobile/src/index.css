@@ -1,0 +1,473 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global typography and color defaults */
+@layer base {
+  /* Body uses Source Sans 3 (humanist sans-serif) */
+  body {
+    @apply text-gray-900 font-sans;
+  }
+
+  /* Headings use Source Serif 4 (warm serif) for authentic feel */
+  h1, h2, h3, h4, h5, h6 {
+    @apply text-gray-900 font-serif;
+  }
+
+  /* Ensure paragraphs are readable */
+  p {
+    @apply text-gray-800;
+  }
+}
+
+/* Toast animations */
+@keyframes slide-in-from-top {
+  from {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-from-top {
+  animation: slide-in-from-top 0.3s ease-out;
+}
+
+/* Gallery toolbar slide down animation */
+@keyframes slideDownFade {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Safe area utilities */
+.top-safe-area-top {
+  top: env(safe-area-inset-top, 1rem);
+}
+
+.pt-safe-area-top {
+  padding-top: env(safe-area-inset-top, 1rem);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0.5rem);
+}
+
+/* iOS Safari smooth scrolling fix */
+.overflow-y-auto,
+.overflow-x-auto,
+.overflow-auto {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* iOS scroll lock - prevents background scroll when modal is open */
+.ios-scroll-lock {
+  position: fixed;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Custom border widths for responsive design */
+.border-t-3 {
+  border-top-width: 3px;
+}
+.border-r-3 {
+  border-right-width: 3px;
+}
+.border-b-3 {
+  border-bottom-width: 3px;
+}
+.border-l-3 {
+  border-left-width: 3px;
+}
+
+/* Scan drawer animations */
+@keyframes pulse-scan {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-pulse-scan {
+  animation: pulse-scan 1.5s ease-in-out infinite;
+}
+
+/* Drawer slide animation */
+.drawer-collapsed {
+  transform: translateY(calc(100% - 80px));
+}
+
+.drawer-expanded {
+  transform: translateY(0);
+}
+
+/* Smooth drawer transition */
+.drawer-transition {
+  transition: transform 0.3s ease-out;
+}
+
+/* Match card fade in */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.2s ease-out;
+}
+
+/* Stale match fade */
+.match-stale {
+  opacity: 0.5;
+  transition: opacity 0.3s ease-out;
+}
+
+/* Scale up animation for expanded thumbnails */
+@keyframes scale-up {
+  from {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-scale-up {
+  animation: scale-up 0.2s ease-out;
+}
+
+/* Hide scrollbar for horizontal carousels */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Page transition - fade in when screen mounts (opacity only to avoid affecting fixed children) */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 0.2s ease-out;
+}
+
+/* Animated checkmark - draws in with satisfying motion */
+@keyframes draw-check {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes check-bounce {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-check-draw {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: draw-check 0.4s ease-out 0.2s forwards;
+}
+
+.animate-check-bounce {
+  animation: check-bounce 0.4s ease-out;
+}
+
+/* Circle fill animation for success states */
+@keyframes circle-fill {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-circle-fill {
+  animation: circle-fill 0.3s ease-out;
+}
+
+/* Ken Burns effect variations for Gallery slideshow */
+@keyframes ken-burns-zoom-in-left {
+  0% {
+    transform: scale3d(1, 1, 1) translate3d(-5%, 0, 0);
+  }
+  100% {
+    transform: scale3d(1.15, 1.15, 1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ken-burns-zoom-in-right {
+  0% {
+    transform: scale3d(1, 1, 1) translate3d(5%, 0, 0);
+  }
+  100% {
+    transform: scale3d(1.15, 1.15, 1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ken-burns-zoom-in-center {
+  0% {
+    transform: scale3d(1, 1, 1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale3d(1.2, 1.2, 1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes ken-burns-zoom-out-left {
+  0% {
+    transform: scale3d(1.2, 1.2, 1) translate3d(-3%, 0, 0);
+  }
+  100% {
+    transform: scale3d(1, 1, 1) translate3d(3%, 0, 0);
+  }
+}
+
+@keyframes ken-burns-zoom-out-right {
+  0% {
+    transform: scale3d(1.2, 1.2, 1) translate3d(3%, 0, 0);
+  }
+  100% {
+    transform: scale3d(1, 1, 1) translate3d(-3%, 0, 0);
+  }
+}
+
+@keyframes ken-burns-pan-left {
+  0% {
+    transform: scale3d(1.15, 1.15, 1) translate3d(5%, 0, 0);
+  }
+  100% {
+    transform: scale3d(1.15, 1.15, 1) translate3d(-5%, 0, 0);
+  }
+}
+
+@keyframes ken-burns-pan-right {
+  0% {
+    transform: scale3d(1.15, 1.15, 1) translate3d(-5%, 0, 0);
+  }
+  100% {
+    transform: scale3d(1.15, 1.15, 1) translate3d(5%, 0, 0);
+  }
+}
+
+/* Apply Ken Burns animation classes */
+.ken-burns-zoom-in-left {
+  animation: ken-burns-zoom-in-left 10s ease-out both;
+}
+
+.ken-burns-zoom-in-right {
+  animation: ken-burns-zoom-in-right 10s ease-out both;
+}
+
+.ken-burns-zoom-in-center {
+  animation: ken-burns-zoom-in-center 10s ease-out both;
+}
+
+.ken-burns-zoom-out-left {
+  animation: ken-burns-zoom-out-left 10s ease-out both;
+}
+
+.ken-burns-zoom-out-right {
+  animation: ken-burns-zoom-out-right 10s ease-out both;
+}
+
+.ken-burns-pan-left {
+  animation: ken-burns-pan-left 10s ease-in-out both;
+}
+
+.ken-burns-pan-right {
+  animation: ken-burns-pan-right 10s ease-in-out both;
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  /* Disable infinite animations */
+  .animate-pulse-scan {
+    animation: none;
+  }
+
+  /* Reduce fade/scale animations to instant */
+  .animate-fade-in-up,
+  .animate-scale-up,
+  .animate-page-enter,
+  .animate-check-draw,
+  .animate-check-bounce,
+  .animate-circle-fill {
+    animation: none;
+  }
+
+  /* Disable Ken Burns effect animations */
+  .ken-burns-zoom-in-left,
+  .ken-burns-zoom-in-right,
+  .ken-burns-zoom-in-center,
+  .ken-burns-zoom-out-left,
+  .ken-burns-zoom-out-right,
+  .ken-burns-pan-left,
+  .ken-burns-pan-right {
+    animation: none;
+  }
+
+  /* Disable toolbar slide animation */
+  @keyframes slideDownFade {
+    from, to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  /* Disable drawer transitions */
+  .drawer-transition {
+    transition: none;
+  }
+
+  /* Reduce all transitions globally */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* ── Polish improvements ── */
+
+/* Better button active states */
+@layer utilities {
+  .btn-press {
+    @apply active:scale-[0.97] active:brightness-90 transition-all duration-100;
+  }
+  
+  .btn-glow {
+    @apply relative overflow-hidden;
+  }
+  
+  .btn-glow::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+    background: radial-gradient(circle at center, rgba(255,255,255,0.15) 0%, transparent 70%);
+  }
+  
+  .btn-glow:hover::before {
+    @apply opacity-100;
+  }
+}
+
+/* Smoother page transitions */
+.page-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 200ms ease-out, transform 200ms ease-out;
+}
+.page-exit {
+  opacity: 1;
+}
+.page-exit-active {
+  opacity: 0;
+  transition: opacity 150ms ease-in;
+}
+
+/* Card hover lift effect */
+.card-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+.card-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+}
+
+/* Refined focus states */
+button:focus-visible,
+a:focus-visible {
+  @apply outline-none ring-2 ring-violet-400 ring-offset-2 ring-offset-zinc-900;
+}
+
+/* Subtle glass effect */
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+/* Progress bar shimmer */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.progress-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 25%,
+    rgba(255,255,255,0.15) 50%,
+    transparent 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s infinite;
+}
+
+/* Subtle pulse for attention */
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.pulse-subtle {
+  animation: subtle-pulse 2s ease-in-out infinite;
+}
+
+/* Hide scrollbar but allow scroll */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

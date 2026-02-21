@@ -1,0 +1,76 @@
+{
+  "name": "memrybox-mobile-server",
+  "version": "2.0.0",
+  "description": "MemryBox API Server - simplified architecture",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch index.js",
+    "start": "node index.js",
+    "clean-start": "lsof -ti:3000 -ti:3001 | xargs kill -9 2>/dev/null || true && node index.js",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js",
+    "test:integration": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js test/integration",
+    "test:watch": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --watch",
+    "test:coverage": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --coverage",
+    "test:load:smoke": "k6 run tests/load/health.js",
+    "test:load": "k6 run tests/load/api-endpoints.js",
+    "test:load:stress": "k6 run tests/load/stress.js",
+    "verify:backup": "node scripts/verify-backup.cjs",
+    "verify:backup:json": "node scripts/verify-backup.cjs --output json --verbose"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.952.0",
+    "@aws-sdk/lib-storage": "^3.952.0",
+    "@dynamic-labs-wallet/node-evm": "^0.0.230",
+    "@google-cloud/storage": "^7.18.0",
+    "@google-cloud/vision": "^5.3.4",
+    "@pinecone-database/pinecone": "^6.1.3",
+    "@sentry/node": "^10.32.1",
+    "bullmq": "^5.66.0",
+    "compression": "^1.8.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.6.1",
+    "express": "^4.18.0",
+    "express-rate-limit": "^8.2.1",
+    "ffmpeg-static": "^5.3.0",
+    "helmet": "^8.0.0",
+    "ioredis": "^5.8.2",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^1.4.5-lts.1",
+    "pg": "^8.13.1",
+    "qrcode": "^1.5.4",
+    "rate-limit-redis": "^4.3.1",
+    "replicate": "^1.2.0",
+    "resend": "^4.8.0",
+    "sharp": "^0.34.5",
+    "stripe": "^20.1.0",
+    "uuid": "^13.0.0",
+    "viem": "^2.43.3",
+    "ws": "^8.18.3",
+    "zod": "^4.2.0"
+  },
+  "keywords": [
+    "api",
+    "memrybox",
+    "mobile"
+  ],
+  "author": "MemryBox",
+  "license": "MIT",
+  "devDependencies": {
+    "@babel/preset-env": "^7.28.3",
+    "jest": "^30.1.3",
+    "nodemon": "^3.1.10",
+    "supertest": "^7.1.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "sharp",
+      "ffmpeg-static"
+    ],
+    "allowedDeprecatedVersions": {}
+  },
+  "trustedDependencies": [
+    "sharp",
+    "ffmpeg-static"
+  ]
+}

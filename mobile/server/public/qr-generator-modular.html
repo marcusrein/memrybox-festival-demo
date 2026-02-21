@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemryBox QR Generator</title>
+    <link rel="stylesheet" href="css/qr-generator.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 MemryBox QR Generator</h1>
+            <p>Create, manage, and track your MemryBox QR codes</p>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="window.ui.switchTab('simple')">
+                📱 Simple QR
+            </button>
+            <button class="tab" onclick="window.ui.switchTab('batch')">
+                📄 Batch Generate
+            </button>
+            <button class="tab" onclick="window.ui.switchTab('ai')">
+                🎨 AI-Enhanced QR
+            </button>
+            <button class="tab" onclick="window.ui.switchTab('history')">
+                📚 QR History
+            </button>
+            <button class="tab" onclick="window.ui.switchTab('stats')">
+                📊 Stats
+            </button>
+        </div>
+
+        <div class="tab-content">
+            <!-- Simple QR Tab -->
+            <div id="simple" class="tab-pane active">
+                <h2>Generate Simple QR Codes</h2>
+                <p style="margin-bottom: 30px; color: #666;">Create standard QR codes for your MemryBox objects</p>
+
+                <form id="simpleForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="objectName">Object Name (Optional)</label>
+                            <input type="text" id="objectName" name="objectName" placeholder="e.g., Family Photos (will be named during activation)">
+                            <small style="color: #666; font-size: 12px;">Leave blank to let users name the object when they first scan the QR code</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Quantity</label>
+                            <select id="quantity" name="quantity">
+                                <option value="1">1 QR Code</option>
+                                <option value="3">3 QR Codes</option>
+                                <option value="6">6 QR Codes</option>
+                                <option value="9">9 QR Codes</option>
+                                <option value="12">12 QR Codes</option>
+                                <option value="15">15 QR Codes</option>
+                                <option value="20">20 QR Codes</option>
+                                <option value="25">25 QR Codes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description (Optional)</label>
+                        <textarea id="description" name="description" rows="3" placeholder="Add notes or description for this QR code set"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary">
+                            <span>⚡</span>
+                            Generate QR Codes
+                        </button>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <select id="simplePrintSize" class="no-print" style="padding: 8px; border-radius: 6px; border: 2px solid #e0e0e0;">
+                                <option value="small">Small (30mm) - 16 per sheet</option>
+                                <option value="medium" selected>Medium (40mm) - 9 per sheet</option>
+                                <option value="large">Large (50mm) - 6 per sheet</option>
+                                <option value="xlarge">X-Large (60mm) - 4 per sheet</option>
+                            </select>
+                            <button type="button" class="btn btn-print no-print" onclick="printQRCollection('simple')">
+                                <span>🖨️</span>
+                                Print Stickers
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="simpleResults" class="results"></div>
+            </div>
+
+            <!-- Batch Generate Tab -->
+            <div id="batch" class="tab-pane">
+                <h2>Generate Printable QR Sheet</h2>
+                <p style="margin-bottom: 30px; color: #666;">Create multiple different QR codes optimized for printing as stickers</p>
+
+                <form id="batchForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="batchName">Base Name *</label>
+                            <input type="text" id="batchName" name="batchName" required placeholder="e.g., Event Memories"
+                                   title="Each QR will be numbered: 'Event Memories #1', 'Event Memories #2', etc.">
+                        </div>
+                        <div class="form-group">
+                            <label for="batchQuantity">Quantity</label>
+                            <select id="batchQuantity" name="batchQuantity">
+                                <option value="5">5 QR Codes</option>
+                                <option value="10" selected>10 QR Codes</option>
+                                <option value="15">15 QR Codes</option>
+                                <option value="20">20 QR Codes</option>
+                                <option value="25">25 QR Codes</option>
+                                <option value="30">30 QR Codes</option>
+                                <option value="50">50 QR Codes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="batchDescription">Description (Optional)</label>
+                        <textarea id="batchDescription" name="batchDescription" rows="2"
+                                  placeholder="Add notes for this batch of QR codes"></textarea>
+                    </div>
+
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-primary">
+                            <span>📄</span>
+                            Generate QR Codes
+                        </button>
+                        <button type="button" class="btn btn-print no-print" onclick="printQRCollection('batch')" id="batchPrintBtn" disabled>
+                            <span>🖨️</span>
+                            Print Sheet
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="batchDownloadBtn" disabled>
+                            <span>🎁</span>
+                            Download All
+                        </button>
+                    </div>
+                </form>
+
+                <div id="batchResults" class="results"></div>
+            </div>
+
+            <!-- AI QR Tab -->
+            <div id="ai" class="tab-pane">
+                <h2>Generate AI-Enhanced QR Codes</h2>
+                <p style="margin-bottom: 30px; color: #666;">Create artistic QR codes with AI-generated designs</p>
+
+                <form id="aiForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="aiObjectName">Object Name *</label>
+                            <input type="text" id="aiObjectName" name="aiObjectName" required placeholder="e.g., Wedding Album">
+                        </div>
+                        <div class="form-group">
+                            <label for="aiQuantity">Quantity</label>
+                            <select id="aiQuantity" name="aiQuantity">
+                                <option value="1">1 QR Code</option>
+                                <option value="2">2 QR Codes</option>
+                                <option value="3">3 QR Codes</option>
+                                <option value="4">4 QR Codes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="prompt-templates">
+                        <label>🎨 AI Prompt Creation:</label>
+                        <div class="random-prompt">
+                            <button type="button" class="btn btn-secondary" onclick="getRandomPrompt()">🎲 Random Prompt</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="aiPrompt">AI Art Prompt *</label>
+                        <textarea id="aiPrompt" name="aiPrompt" rows="4" required placeholder="e.g., vintage camera on wooden table, photorealistic, detailed textures, soft lighting, bokeh background, 8k, ultra detailed"></textarea>
+
+                        <!-- Professional Prompt Examples -->
+                        <div style="margin-top: 10px; padding: 12px; background: #f8f9fa; border-radius: 8px; border-left: 4px solid #007bff;">
+                            <div style="font-size: 12px; color: #495057; margin-bottom: 8px; font-weight: 600;">✨ Professional Examples (click to use):</div>
+                            <div style="display: flex; flex-direction: column; gap: 6px;">
+                                <button type="button" onclick="document.getElementById('aiPrompt').value = 'some clothes spread on ropes, realistic, great details, out in the open air sunny day realistic, great details, absence of people, Detailed and Intricate, CGI, Photoshoot, rim light, 8k, 16k, ultra detail'" style="text-align: left; padding: 6px 10px; background: white; border: 1px solid #dee2e6; border-radius: 4px; font-size: 11px; cursor: pointer; transition: all 0.2s;">📷 Clothes on Ropes - Photorealistic Scene</button>
+
+                                <button type="button" onclick="document.getElementById('aiPrompt').value = 'some cards on poker table, realistic, great details, realistic, great details, absence of people, Detailed and Intricate, CGI, Photoshoot, rim light, 8k, 16k, ultra detail'" style="text-align: left; padding: 6px 10px; background: white; border: 1px solid #dee2e6; border-radius: 4px; font-size: 11px; cursor: pointer; transition: all 0.2s;">🃏 Poker Table Cards - Studio Quality</button>
+
+                                <button type="button" onclick="document.getElementById('aiPrompt').value = 'a beautiful sunset over mountains, photorealistic, detailed landscape, golden hour, dramatic lighting, 8k, ultra detailed'" style="text-align: left; padding: 6px 10px; background: white; border: 1px solid #dee2e6; border-radius: 4px; font-size: 11px; cursor: pointer; transition: all 0.2s;">🏔️ Mountain Sunset - Cinematic Landscape</button>
+
+                                <button type="button" onclick="document.getElementById('aiPrompt').value = 'underwater scene with coral reef and tropical fish, photorealistic, detailed, crystal clear water, sunlight rays, 8k, ultra detailed'" style="text-align: left; padding: 6px 10px; background: white; border: 1px solid #dee2e6; border-radius: 4px; font-size: 11px; cursor: pointer; transition: all 0.2s;">🐠 Underwater Coral Reef - Nature Documentary</button>
+
+                                <button type="button" onclick="document.getElementById('aiPrompt').value = 'futuristic cityscape with flying cars and neon lights, cyberpunk style, detailed architecture, night scene, 8k, ultra detailed'" style="text-align: left; padding: 6px 10px; background: white; border: 1px solid #dee2e6; border-radius: 4px; font-size: 11px; cursor: pointer; transition: all 0.2s;">🌃 Cyberpunk City - Sci-Fi Architecture</button>
+
+                                <button type="button" onclick="document.getElementById('aiPrompt').value = 'vintage camera on wooden table, photorealistic, detailed textures, soft lighting, bokeh background, 8k, ultra detailed'" style="text-align: left; padding: 6px 10px; background: white; border: 1px solid #dee2e6; border-radius: 4px; font-size: 11px; cursor: pointer; transition: all 0.2s;">📸 Vintage Camera - Product Photography</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <button type="submit" class="btn btn-ai">
+                            <span>🎨</span>
+                            Generate AI QR Codes
+                        </button>
+                        <div style="display: flex; gap: 10px; align-items: center;">
+                            <select id="aiPrintSize" class="no-print" style="padding: 8px; border-radius: 6px; border: 2px solid #e0e0e0;">
+                                <option value="small">Small (30mm) - 16 per sheet</option>
+                                <option value="medium" selected>Medium (40mm) - 9 per sheet</option>
+                                <option value="large">Large (50mm) - 6 per sheet</option>
+                                <option value="xlarge">X-Large (60mm) - 4 per sheet</option>
+                            </select>
+                            <button type="button" class="btn btn-print no-print" onclick="printQRCollection('ai')" id="aiPrintBtn">
+                                <span>🖨️</span>
+                                Print Stickers
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <div id="aiResults" class="results"></div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history" class="tab-pane">
+                <h2>QR Code History</h2>
+
+                <div class="history-filters">
+                    <input type="text" class="form-group search-box" id="searchBox" placeholder="Search by name or description...">
+                    <select class="form-group filter-select" id="typeFilter">
+                        <option value="all">All Types</option>
+                        <option value="simple">Simple QR</option>
+                        <option value="batch">Batch QR</option>
+                        <option value="ai">AI QR</option>
+                    </select>
+                    <select class="form-group filter-select" id="sortFilter">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="name">Name A-Z</option>
+                    </select>
+                    <button class="btn btn-secondary" onclick="window.ui.clearAllHistory()">Clear All</button>
+                </div>
+
+                <div id="historyContent"></div>
+
+                <div class="pagination" id="pagination"></div>
+            </div>
+
+            <!-- Stats Tab -->
+            <div id="stats" class="tab-pane">
+                <h2>Statistics</h2>
+                <div id="statsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Detail Modal -->
+    <div id="detailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>QR Code Details</h2>
+                <button class="modal-close" onclick="window.ui.closeModal('detailsModal')">&times;</button>
+            </div>
+            <div id="detailsModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Print Layout -->
+    <div class="print-only sticker-sheet" id="printLayout"></div>
+
+    <!-- Load JavaScript Modules -->
+    <script src="js/qr-utils.js"></script>
+    <script src="js/storage-utils.js"></script>
+    <script src="js/ui-utils.js"></script>
+    <script src="js/qr-generator-app.js"></script>
+
+    <script>
+        // Initialize UI utilities for global access
+        document.addEventListener('DOMContentLoaded', () => {
+            window.ui = new UIUtils();
+            window.storage = new StorageUtils();
+
+            console.log('🎯 MemryBox QR Generator (Modular) - Ready!');
+        });
+
+        // Global functions for backwards compatibility
+        window.printQRCollection = (type) => window.qrApp.printQRCollection(type);
+        window.getRandomPrompt = () => window.qrApp.getRandomPrompt();
+    </script>
+</body>
+</html>

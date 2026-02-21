@@ -1,0 +1,240 @@
+-- Fresh PostgreSQL Schema for MemryBox
+-- Drop existing tables and start clean
+-- WARNING: This deletes ALL existing data!
+
+-- Drop existing tables (reverse dependency order)
+DROP TABLE IF EXISTS client_logs CASCADE;
+DROP TABLE IF EXISTS notifications CASCADE;
+DROP TABLE IF EXISTS url_mappings CASCADE;
+DROP TABLE IF EXISTS invites CASCADE;
+DROP TABLE IF EXISTS unlocks CASCADE;
+DROP TABLE IF EXISTS object_mappings CASCADE;
+DROP TABLE IF EXISTS shares CASCADE;
+DROP TABLE IF EXISTS memories CASCADE;
+DROP TABLE IF EXISTS memryboxes CASCADE;
+DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS _migrations CASCADE;
+
+-- ============================================
+-- USERS
+-- ============================================
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  address VARCHAR(255) UNIQUE NOT NULL,
+  email VARCHAR(255),
+  display_name VARCHAR(255),
+  preferences JSONB DEFAULT '{}',
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  last_seen_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_users_address ON users(address);
+CREATE INDEX idx_users_email ON users(email) WHERE email IS NOT NULL;
+
+-- ============================================
+-- MEMRYBOXES
+-- ============================================
+CREATE TABLE memryboxes (
+  id VARCHAR(100) PRIMARY KEY,
+  owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  object_name VARCHAR(255) NOT NULL,
+  user_object_name VARCHAR(255),
+  description TEXT,
+  trigger_type VARCHAR(20) DEFAULT 'object',
+  object_photo TEXT,
+  storage_used BIGINT DEFAULT 0,
+  storage_quota BIGINT DEFAULT 5368709120,
+  memory_count INTEGER DEFAULT 0,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  last_accessed_at TIMESTAMPTZ,
+  sealed_at TIMESTAMPTZ,
+  sealed_by_id INTEGER REFERENCES users(id),
+  indexing_complete BOOLEAN DEFAULT FALSE,
+  indexing_email_sent_at TIMESTAMPTZ,
+  gift_from_name VARCHAR(255),
+  gift_message TEXT,
+
+  CONSTRAINT valid_trigger CHECK (trigger_type IN ('object', 'qr'))
+);
+
+CREATE INDEX idx_memryboxes_owner ON memryboxes(owner_id);
+CREATE INDEX idx_memryboxes_indexing ON memryboxes(indexing_complete) WHERE NOT indexing_complete;
+
+-- ============================================
+-- MEMORIES
+-- ============================================
+CREATE TABLE memories (
+  id VARCHAR(100) PRIMARY KEY,
+  memrybox_id VARCHAR(100) NOT NULL REFERENCES memryboxes(id) ON DELETE CASCADE,
+  uploader_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+  storage_id VARCHAR(255) NOT NULL,
+  blob_id VARCHAR(255),
+  file_name VARCHAR(255) NOT NULL,
+  file_type VARCHAR(100),
+  file_size BIGINT,
+  name VARCHAR(255),
+  thumbnail TEXT,
+  content_url TEXT,
+  audio_storage_id VARCHAR(255),
+  audio_file_name VARCHAR(255),
+  audio_file_size BIGINT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_memories_memrybox ON memories(memrybox_id);
+CREATE INDEX idx_memories_storage ON memories(storage_id);
+CREATE INDEX idx_memories_blob ON memories(blob_id) WHERE blob_id IS NOT NULL;
+
+-- ============================================
+-- SHARES
+-- ============================================
+CREATE TABLE shares (
+  id VARCHAR(100) PRIMARY KEY,
+  memrybox_id VARCHAR(100) NOT NULL REFERENCES memryboxes(id) ON DELETE CASCADE,
+  owner_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  shared_with VARCHAR(255) NOT NULL,
+  recipient_user_id INTEGER REFERENCES users(id),
+  role VARCHAR(20) DEFAULT 'viewer',
+  status VARCHAR(20) DEFAULT 'pending',
+  gift_from_name VARCHAR(255),
+  gift_message TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  accepted_at TIMESTAMPTZ,
+  revoked_at TIMESTAMPTZ,
+
+  CONSTRAINT valid_role CHECK (role IN ('viewer', 'collaborator', 'editor')),
+  CONSTRAINT valid_status CHECK (status IN ('pending', 'accepted', 'declined', 'revoked', 'left'))
+);
+
+CREATE INDEX idx_shares_memrybox ON shares(memrybox_id);
+CREATE INDEX idx_shares_recipient ON shares(shared_with);
+CREATE INDEX idx_shares_status ON shares(status);
+
+-- ============================================
+-- INVITES
+-- ============================================
+CREATE TABLE invites (
+  token VARCHAR(255) PRIMARY KEY,
+  share_id VARCHAR(100) NOT NULL REFERENCES shares(id) ON DELETE CASCADE,
+  email VARCHAR(255) NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT NOW(),
+  expires_at TIMESTAMPTZ NOT NULL,
+  used_at TIMESTAMPTZ
+);
+
+CREATE INDEX idx_invites_share ON invites(share_id);
+CREATE INDEX idx_invites_expires ON invites(expires_at) WHERE used_at IS NULL;
+
+-- ============================================
+-- UNLOCKS (24-hour access windows)
+-- ============================================
+CREATE TABLE unlocks (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  memrybox_id VARCHAR(100) NOT NULL REFERENCES memryboxes(id) ON DELETE CASCADE,
+  unlocked_at TIMESTAMPTZ DEFAULT NOW(),
+  expires_at TIMESTAMPTZ NOT NULL,
+  UNIQUE(user_id, memrybox_id)
+);
+
+CREATE INDEX idx_unlocks_active ON unlocks(user_id, memrybox_id, expires_at);
+
+-- ============================================
+-- OBJECT MAPPINGS (Vision API)
+-- ============================================
+CREATE TABLE object_mappings (
+  object_id VARCHAR(100) PRIMARY KEY,
+  memrybox_id VARCHAR(100) NOT NULL REFERENCES memryboxes(id) ON DELETE CASCADE,
+  metadata JSONB DEFAULT '{}',
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_object_mappings_memrybox ON object_mappings(memrybox_id);
+
+-- ============================================
+-- NOTIFICATIONS
+-- ============================================
+CREATE TABLE notifications (
+  id SERIAL PRIMARY KEY,
+  user_id INTEGER REFERENCES users(id) ON DELETE CASCADE,
+  user_address VARCHAR(255),
+  type VARCHAR(50) NOT NULL,
+  title VARCHAR(255) NOT NULL,
+  message TEXT,
+  memrybox_id VARCHAR(100) REFERENCES memryboxes(id) ON DELETE CASCADE,
+  object_photo TEXT,
+  read_at TIMESTAMPTZ,
+  dismissed_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_notifications_user ON notifications(user_address) WHERE dismissed_at IS NULL;
+
+-- ============================================
+-- CLIENT LOGS
+-- ============================================
+CREATE TABLE client_logs (
+  id SERIAL PRIMARY KEY,
+  session_id VARCHAR(100),
+  user_address VARCHAR(255),
+  level VARCHAR(20) NOT NULL,
+  message TEXT NOT NULL,
+  context JSONB DEFAULT '{}',
+  stack TEXT,
+  device_info JSONB DEFAULT '{}',
+  client_timestamp TIMESTAMPTZ,
+  server_timestamp TIMESTAMPTZ DEFAULT NOW()
+);
+
+CREATE INDEX idx_client_logs_user ON client_logs(user_address);
+CREATE INDEX idx_client_logs_time ON client_logs(server_timestamp DESC);
+
+-- ============================================
+-- TRIGGERS
+-- ============================================
+
+-- Auto-update memory_count and storage_used
+CREATE OR REPLACE FUNCTION update_memrybox_stats()
+RETURNS TRIGGER AS $$
+BEGIN
+  IF TG_OP = 'INSERT' THEN
+    UPDATE memryboxes
+    SET memory_count = memory_count + 1,
+        storage_used = storage_used + COALESCE(NEW.file_size, 0) + COALESCE(NEW.audio_file_size, 0)
+    WHERE id = NEW.memrybox_id;
+  ELSIF TG_OP = 'DELETE' THEN
+    UPDATE memryboxes
+    SET memory_count = GREATEST(memory_count - 1, 0),
+        storage_used = GREATEST(storage_used - COALESCE(OLD.file_size, 0) - COALESCE(OLD.audio_file_size, 0), 0)
+    WHERE id = OLD.memrybox_id;
+  END IF;
+  RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_update_memrybox_stats
+AFTER INSERT OR DELETE ON memories
+FOR EACH ROW EXECUTE FUNCTION update_memrybox_stats();
+
+-- Auto-update updated_at
+CREATE OR REPLACE FUNCTION update_updated_at()
+RETURNS TRIGGER AS $$
+BEGIN
+  NEW.updated_at = NOW();
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+CREATE TRIGGER trg_memories_updated
+BEFORE UPDATE ON memories
+FOR EACH ROW EXECUTE FUNCTION update_updated_at();
+
+-- Migration tracking
+CREATE TABLE _migrations (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(255) UNIQUE NOT NULL,
+  applied_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+INSERT INTO _migrations (name) VALUES ('100_fresh_schema.sql');

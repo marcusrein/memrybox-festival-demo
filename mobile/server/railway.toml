@@ -1,0 +1,14 @@
+[build]
+# Install ffmpeg for video thumbnail extraction
+nixPkgs = ["ffmpeg"]
+
+[deploy]
+# Health check for zero-downtime deployments
+# Railway waits for health check to pass before shifting traffic from old instance
+healthcheckPath = "/api/health"
+healthcheckTimeout = 300
+restartPolicyType = "ON_FAILURE"
+
+# Give the server time to connect to database before health checks start
+# This prevents false negatives during cold starts
+startCommand = "node index.js"
