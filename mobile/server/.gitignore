@@ -1,0 +1,18 @@
+node_modules/
+uploads/
+.env
+.DS_Store
+*.log
+
+# Google Cloud Vision API credentials
+gcp-service-account.json
+*.json
+!package.json
+!package-lock.json
+
+# Backup media files (can be re-downloaded from R2 using scripts/download-media-backup.cjs)
+backup_taelyn_oud/media/
+
+# Archived deprecated files
+archive_deprecated/
+*.backup-*

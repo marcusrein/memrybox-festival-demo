@@ -1,0 +1,8 @@
+.vercel
+
+# Environment files with secrets
+.env
+.env.local
+.env.staging
+.env.production
+.env*.local

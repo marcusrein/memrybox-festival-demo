@@ -1,0 +1,5 @@
+# Nixpacks configuration for Railway deployment
+# This tells Railway to install ffmpeg for video thumbnail extraction
+
+[phases.setup]
+nixPkgs = ['nodejs', 'ffmpeg']

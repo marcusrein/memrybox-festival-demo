@@ -1,0 +1,10 @@
+{
+  "buildCommand": "cd mobile && npm run build",
+  "outputDirectory": "mobile/dist",
+  "installCommand": "cd mobile && npm install",
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/invite/(.*)", "dest": "/index.html" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
