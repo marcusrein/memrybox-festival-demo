@@ -1,0 +1,110 @@
+/* Gift App Design Tokens */
+
+:root {
+  /* Colors - Warm, elegant palette */
+  --gift-bg: #FFFBF7;
+  --gift-bg-secondary: #FFF8F0;
+  --gift-text: #2D2A26;
+  --gift-text-secondary: #6B6560;
+  --gift-accent: #8B7355;
+  --gift-accent-hover: #7A6548;
+  --gift-accent-light: #D4C4B0;
+  --gift-border: #E8E0D8;
+  --gift-error: #C45C4A;
+  --gift-success: #5A8B6A;
+  
+  /* Typography */
+  --gift-font-heading: 'Cormorant Garabond', 'Georgia', serif;
+  --gift-font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  
+  /* Spacing */
+  --gift-space-xs: 4px;
+  --gift-space-sm: 8px;
+  --gift-space-md: 16px;
+  --gift-space-lg: 24px;
+  --gift-space-xl: 32px;
+  --gift-space-2xl: 48px;
+  
+  /* Border radius */
+  --gift-radius-sm: 4px;
+  --gift-radius-md: 8px;
+  --gift-radius-lg: 16px;
+  --gift-radius-full: 9999px;
+  
+  /* Shadows */
+  --gift-shadow-sm: 0 1px 2px rgba(45, 42, 38, 0.05);
+  --gift-shadow-md: 0 4px 12px rgba(45, 42, 38, 0.08);
+  --gift-shadow-lg: 0 8px 24px rgba(45, 42, 38, 0.12);
+}
+
+/* Base styles for gift app */
+.gift-app {
+  background-color: var(--gift-bg);
+  color: var(--gift-text);
+  font-family: var(--gift-font-body);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.gift-heading {
+  font-family: var(--gift-font-heading);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.gift-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gift-space-sm);
+  padding: var(--gift-space-md) var(--gift-space-lg);
+  border-radius: var(--gift-radius-md);
+  font-family: var(--gift-font-body);
+  font-weight: 500;
+  font-size: 16px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: none;
+}
+
+.gift-btn-primary {
+  background-color: var(--gift-accent);
+  color: white;
+}
+
+.gift-btn-primary:hover {
+  background-color: var(--gift-accent-hover);
+}
+
+.gift-btn-secondary {
+  background-color: transparent;
+  color: var(--gift-accent);
+  border: 1px solid var(--gift-accent);
+}
+
+.gift-btn-secondary:hover {
+  background-color: var(--gift-accent);
+  color: white;
+}
+
+.gift-card {
+  background: white;
+  border-radius: var(--gift-radius-lg);
+  box-shadow: var(--gift-shadow-md);
+  padding: var(--gift-space-lg);
+}
+
+.gift-input {
+  width: 100%;
+  padding: var(--gift-space-md);
+  border: 1px solid var(--gift-border);
+  border-radius: var(--gift-radius-md);
+  font-family: var(--gift-font-body);
+  font-size: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.gift-input:focus {
+  outline: none;
+  border-color: var(--gift-accent);
+}
