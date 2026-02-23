@@ -56,7 +56,7 @@ const faqs = [
   },
   {
     question: "How much does it cost?",
-    answer: "First MemryBox is free! After that, $9 per MemryBox - no subscriptions. Includes 3GB storage."
+    answer: "$29 per MemryBox — one-time payment, no subscriptions. Includes 3GB storage for photos, videos, and voice messages. Perfect for meaningful gifts."
   },
   {
     question: "What if my object gets lost?",
@@ -70,30 +70,30 @@ const faqs = [
 
 // What's included in each MemryBox
 const includedFeatures = [
-  "First MemryBox is free",
-  "3GB of photos, videos & audio",
+  "One-time $29 payment",
+  "3GB of photos, videos & voice",
   "Encrypted & secure storage",
-  "Share with loved ones",
+  "Beautiful gift reveal experience",
   "Permanent, forever access",
 ]
 
 // "What if..." scenarios - direct and vivid with background images
 const whatIfScenarios = [
   {
-    scenario: "...Grandma's voice could live inside her old photos?",
-    emojis: '📸 🎙️',
+    scenario: "...Grandma's necklace could play her voice saying 'I love you'?",
+    emojis: '💎 🎙️',
     gradient: 'from-amber-100 to-orange-50',
     image: 'https://images.unsplash.com/photo-1766366622533-7f12737f6af8?w=800&q=80'
   },
   {
-    scenario: "...your kid's fridge drawing could play their voice explaining it?",
-    emojis: '🎨 🗣️',
+    scenario: "...a wedding ring could hold your vows, forever?",
+    emojis: '💍 💝',
     gradient: 'from-rose-100 to-pink-50',
     image: 'https://images.unsplash.com/photo-1544773088-d142e38f5793?w=800&q=80'
   },
   {
-    scenario: "...baby's first steps could be stored inside their tiny shoes?",
-    emojis: '👟 🎬',
+    scenario: "...a memorial bracelet could let you hear their voice again?",
+    emojis: '🕊️ 💫',
     gradient: 'from-sky-100 to-blue-50',
     image: 'https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=600&q=80'
   },
@@ -411,11 +411,11 @@ export default function InfoScreen({ onNavigate, isAuthenticated = false }: Info
             {/* Left: Text + CTAs */}
             <div className="text-center lg:text-left pb-2 lg:pb-0">
               <h2 className="text-2xl lg:text-5xl font-bold text-warm-900 tracking-tight lg:leading-tight">
-                Add Meaning with{' '}
-                <span className="text-violet-600">MemryBox</span>
+                Jewelry that holds{' '}
+                <span className="text-violet-600">their voice</span>
               </h2>
               <p className="hidden lg:block text-warm-500 text-lg mt-4 leading-relaxed max-w-lg">
-                Transform any physical object into a digital memory capsule. Attach photos, videos, voice messages — then share the magic with the people you love.
+                Transform meaningful jewelry and keepsakes into living memories. Attach voice messages, photos, and videos — the perfect gift for someone you love.
               </p>
 
               {/* Trust Badges */}
@@ -735,8 +735,8 @@ export default function InfoScreen({ onNavigate, isAuthenticated = false }: Info
             <h2 className="text-2xl lg:text-4xl font-bold text-warm-800 mb-2">
               Simple Pricing
             </h2>
-            <span className="inline-block bg-emerald-100 text-emerald-700 text-xs lg:text-sm font-semibold px-3 py-1 rounded-full mb-2">
-              Get started for free
+            <span className="inline-block bg-violet-100 text-violet-700 text-xs lg:text-sm font-semibold px-3 py-1 rounded-full mb-2">
+              The perfect gift
             </span>
             <p className="text-warm-600 text-sm lg:text-base">
               One price. Everything included. Forever yours.
@@ -752,11 +752,11 @@ export default function InfoScreen({ onNavigate, isAuthenticated = false }: Info
                   <span className="text-3xl">🎁</span>
                 </div>
                 <div className="flex items-baseline justify-center gap-1">
-                  <span className="text-5xl lg:text-6xl font-bold">$9</span>
-                  <span className="text-white/70 text-lg">per MemryBox</span>
+                  <span className="text-5xl lg:text-6xl font-bold">$29</span>
+                  <span className="text-white/70 text-lg">one-time</span>
                 </div>
                 <p className="text-white/80 mt-2">
-                  Create once, cherish forever
+                  The gift they'll treasure forever
                 </p>
               </div>
 
