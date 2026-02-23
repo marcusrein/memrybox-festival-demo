@@ -37,7 +37,7 @@ export function GiftConfirmScreen() {
 
   // Convert photos to base64 for API
   const preparedPhotos = useMemo(() => {
-    return photos.map(photo => {
+    return photos.map((photo: CapturedPhoto) => {
       // Use cleaned preview if available (background removed), otherwise original
       const dataUrl = photo.cleanedPreview || photo.preview;
       // Strip data URL prefix to get raw base64
@@ -200,7 +200,7 @@ export function GiftConfirmScreen() {
               </div>
               
               <div className="grid grid-cols-5 gap-2">
-                {photos.map((photo, index) => (
+                {photos.map((photo: CapturedPhoto, index: number) => (
                   <div
                     key={index}
                     className="aspect-square rounded-lg overflow-hidden border-2"
