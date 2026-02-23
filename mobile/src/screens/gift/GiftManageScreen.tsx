@@ -1,27 +1,63 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { ArrowLeft, Share2, Play, Trash2, GripVertical, Plus } from 'lucide-react';
-import type { GiftMemory } from '../../types/gift';
+import { ArrowLeft, Share2, Play, Trash2, GripVertical, Plus, Loader2 } from 'lucide-react';
+import { giftApi, type GiftMemory } from '../../services/giftApi';
 import '../../styles/gift-tokens.css';
 
 export function GiftManageScreen() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  // TODO: Fetch from API
-  const [memories, setMemories] = useState<GiftMemory[]>([
-    { id: '1', boxId: id!, contributorName: 'Sarah', type: 'video', order: 0, createdAt: new Date().toISOString() },
-    { id: '2', boxId: id!, contributorName: 'Mike', type: 'audio', order: 1, createdAt: new Date().toISOString() },
-    { id: '3', boxId: id!, contributorName: 'Grandma', type: 'text', textContent: 'Wishing you all the happiness in the world!', order: 2, createdAt: new Date().toISOString() },
-  ]);
+  const [memories, setMemories] = useState<GiftMemory[]>([]);
+  const [giftName, setGiftName] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const giftName = "Mom's Birthday Necklace"; // Mock
+  useEffect(() => {
+    if (!id) return;
+    
+    giftApi.getBox(id).then(result => {
+      if (result.success && result.data) {
+        setGiftName(result.data.box.name);
+        setMemories(result.data.memories);
+      } else {
+        setError(result.error || 'Failed to load gift box');
+      }
+      setLoading(false);
+    });
+  }, [id]);
 
-  const handleDelete = (memoryId: string) => {
+  const handleDelete = async (memoryId: string) => {
     if (confirm('Remove this memory?')) {
-      setMemories(memories.filter(m => m.id !== memoryId));
+      const result = await giftApi.deleteMemory(memoryId);
+      if (result.success) {
+        setMemories(memories.filter(m => m.id !== memoryId));
+      } else {
+        alert(result.error || 'Failed to delete memory');
+      }
     }
   };
+
+  if (loading) {
+    return (
+      <div className="gift-app min-h-screen flex items-center justify-center">
+        <Loader2 size={48} className="animate-spin" style={{ color: 'var(--gift-accent)' }} />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="gift-app min-h-screen flex items-center justify-center px-6">
+        <div className="text-center">
+          <p className="text-lg mb-4" style={{ color: 'var(--gift-error)' }}>{error}</p>
+          <button onClick={() => navigate('/')} className="gift-btn gift-btn-secondary">
+            Go Home
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const handlePreview = () => {
     navigate(`/reveal/${id}`);

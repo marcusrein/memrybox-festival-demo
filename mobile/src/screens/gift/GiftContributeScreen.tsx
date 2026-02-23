@@ -1,24 +1,48 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Mic, Video, Camera, FileText, ArrowLeft, ArrowRight, Check } from 'lucide-react';
+import { Mic, Video, Camera, FileText, ArrowLeft, ArrowRight, Check, Loader2 } from 'lucide-react';
+import { giftApi } from '../../services/giftApi';
 import '../../styles/gift-tokens.css';
 
-type Step = 'name' | 'type' | 'record' | 'preview' | 'done';
+type Step = 'loading' | 'name' | 'type' | 'record' | 'preview' | 'done' | 'error';
 type MemoryType = 'video' | 'audio' | 'photo' | 'text';
 
 export function GiftContributeScreen() {
   const { inviteCode } = useParams<{ inviteCode: string }>();
   const navigate = useNavigate();
   
-  const [step, setStep] = useState<Step>('name');
+  const [step, setStep] = useState<Step>('loading');
   const [contributorName, setContributorName] = useState('');
   const [memoryType, setMemoryType] = useState<MemoryType | null>(null);
   const [mediaUrl, setMediaUrl] = useState<string | null>(null);
   const [textContent, setTextContent] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  
+  const [boxId, setBoxId] = useState<string | null>(null);
+  const [giftName, setGiftName] = useState('');
+  const [recipientName, setRecipientName] = useState('');
+  const [error, setError] = useState<string | null>(null);
 
-  // TODO: Fetch gift box info from invite code
-  const giftName = "Mom's Birthday Necklace"; // Mock
+  // Fetch gift box info from invite code
+  useEffect(() => {
+    if (!inviteCode) {
+      setStep('error');
+      setError('Invalid invite link');
+      return;
+    }
+
+    giftApi.getByInviteCode(inviteCode).then(result => {
+      if (result.success && result.data) {
+        setBoxId(result.data.box.id);
+        setGiftName(result.data.box.name);
+        setRecipientName(result.data.box.recipientName || '');
+        setStep('name');
+      } else {
+        setStep('error');
+        setError(result.error || 'Invalid or expired invite link');
+      }
+    });
+  }, [inviteCode]);
 
   const memoryTypes: { type: MemoryType; icon: React.ReactNode; label: string }[] = [
     { type: 'video', icon: <Video size={24} />, label: 'Video Message' },
@@ -28,13 +52,25 @@ export function GiftContributeScreen() {
   ];
 
   const handleSubmit = async () => {
+    if (!boxId) return;
+    
     setIsSubmitting(true);
     try {
-      // TODO: POST /api/gift/:boxId/memory
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      setStep('done');
-    } catch (error) {
-      console.error('Failed to submit:', error);
+      const result = await giftApi.addMemory(boxId, {
+        contributorName,
+        type: memoryType!,
+        mediaUrl: mediaUrl || undefined,
+        textContent: textContent || undefined,
+      });
+
+      if (result.success) {
+        setStep('done');
+      } else {
+        setError(result.error || 'Failed to add memory');
+      }
+    } catch (err) {
+      console.error('Failed to submit:', err);
+      setError('Something went wrong. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
@@ -42,6 +78,36 @@ export function GiftContributeScreen() {
 
   const renderStep = () => {
     switch (step) {
+      case 'loading':
+        return (
+          <div className="text-center">
+            <Loader2 size={48} className="animate-spin mx-auto mb-4" style={{ color: 'var(--gift-accent)' }} />
+            <p style={{ color: 'var(--gift-text-secondary)' }}>Loading gift...</p>
+          </div>
+        );
+
+      case 'error':
+        return (
+          <div className="text-center">
+            <div 
+              className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
+              style={{ backgroundColor: 'var(--gift-error)', color: 'white' }}
+            >
+              <span className="text-3xl">!</span>
+            </div>
+            <h2 className="gift-heading text-2xl mb-2">Oops!</h2>
+            <p className="mb-8" style={{ color: 'var(--gift-text-secondary)' }}>
+              {error || 'Something went wrong'}
+            </p>
+            <button
+              onClick={() => navigate('/')}
+              className="gift-btn gift-btn-secondary"
+            >
+              Go Home
+            </button>
+          </div>
+        );
+
       case 'name':
         return (
           <div className="text-center">

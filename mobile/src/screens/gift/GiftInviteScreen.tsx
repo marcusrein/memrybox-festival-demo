@@ -1,16 +1,38 @@
-import { useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useState, useEffect } from 'react';
+import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { ArrowLeft, Copy, Mail, MessageCircle, Share2, Check } from 'lucide-react';
+import { giftApi } from '../../services/giftApi';
 import '../../styles/gift-tokens.css';
 
 export function GiftInviteScreen() {
   const navigate = useNavigate();
   const { id } = useParams<{ id: string }>();
+  const location = useLocation();
   const [copied, setCopied] = useState(false);
+  
+  // Get invite URL from navigation state or construct from box data
+  const passedInviteUrl = location.state?.inviteUrl;
+  const passedBoxName = location.state?.boxName;
+  
+  const [inviteUrl, setInviteUrl] = useState(passedInviteUrl || '');
+  const [boxName, setBoxName] = useState(passedBoxName || '');
+  const [loading, setLoading] = useState(!passedInviteUrl);
 
-  // TODO: Fetch actual invite URL from API
-  const inviteUrl = `${window.location.origin}/contribute/invite-${id}`;
-  const shareText = "Add your memory to this special gift! 🎁";
+  useEffect(() => {
+    if (!passedInviteUrl && id) {
+      // Fetch box data to get invite code
+      giftApi.getBox(id).then(result => {
+        if (result.success && result.data) {
+          const code = result.data.box.inviteCode;
+          setInviteUrl(`${window.location.origin}/gift.html#/contribute/${code}`);
+          setBoxName(result.data.box.name);
+        }
+        setLoading(false);
+      });
+    }
+  }, [id, passedInviteUrl]);
+
+  const shareText = `Add your memory to ${boxName || 'this special gift'}! 🎁`;
 
   const handleCopy = async () => {
     try {

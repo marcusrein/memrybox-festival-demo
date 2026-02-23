@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
-import type { GiftMemory } from '../../types/gift';
+import { X, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
+import { giftApi, type GiftMemory } from '../../services/giftApi';
 import '../../styles/gift-tokens.css';
 
 export function GiftRevealScreen() {
@@ -10,15 +10,24 @@ export function GiftRevealScreen() {
   
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [memories, setMemories] = useState<GiftMemory[]>([]);
+  const [giftName, setGiftName] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  // TODO: Fetch from API
-  const memories: GiftMemory[] = [
-    { id: '1', boxId: id!, contributorName: 'Sarah', type: 'video', order: 0, createdAt: new Date().toISOString(), duration: 30 },
-    { id: '2', boxId: id!, contributorName: 'Mike', type: 'audio', order: 1, createdAt: new Date().toISOString(), duration: 15 },
-    { id: '3', boxId: id!, contributorName: 'Grandma', type: 'text', textContent: 'Wishing you all the happiness in the world! You deserve every good thing that comes your way. We love you so much and are so proud of the person you\'ve become. 💕', order: 2, createdAt: new Date().toISOString() },
-  ];
-
-  const giftName = "Mom's Birthday Necklace"; // Mock
+  useEffect(() => {
+    if (!id) return;
+    
+    giftApi.getReveal(id).then(result => {
+      if (result.success && result.data) {
+        setGiftName(result.data.box.name);
+        setMemories(result.data.memories);
+      } else {
+        setError(result.error || 'Failed to load memories');
+      }
+      setLoading(false);
+    });
+  }, [id]);
 
   const goNext = useCallback(() => {
     if (currentIndex < memories.length - 1) {
@@ -34,9 +43,11 @@ export function GiftRevealScreen() {
 
   // Auto-advance for text memories (Ken Burns style)
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!isPlaying || memories.length === 0) return;
     
     const currentMemory = memories[currentIndex];
+    if (!currentMemory) return;
+    
     const duration = currentMemory.type === 'text' ? 8000 : (currentMemory.duration || 10) * 1000;
     
     const timer = setTimeout(() => {
@@ -49,6 +60,31 @@ export function GiftRevealScreen() {
 
     return () => clearTimeout(timer);
   }, [currentIndex, isPlaying, memories, goNext]);
+
+  // Loading state
+  if (loading) {
+    return (
+      <div className="gift-app fixed inset-0 flex items-center justify-center" style={{ backgroundColor: 'var(--gift-bg)' }}>
+        <Loader2 size={48} className="animate-spin" style={{ color: 'var(--gift-accent)' }} />
+      </div>
+    );
+  }
+
+  // Error state
+  if (error || memories.length === 0) {
+    return (
+      <div className="gift-app fixed inset-0 flex items-center justify-center px-6" style={{ backgroundColor: 'var(--gift-bg)' }}>
+        <div className="text-center">
+          <p className="text-lg mb-4" style={{ color: 'var(--gift-text-secondary)' }}>
+            {error || 'No memories to display'}
+          </p>
+          <button onClick={() => navigate(-1)} className="gift-btn gift-btn-secondary">
+            Go Back
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   const currentMemory = memories[currentIndex];
 

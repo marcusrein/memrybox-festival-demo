@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ArrowLeft, Gift } from 'lucide-react';
+import { giftApi } from '../../services/giftApi';
 import '../../styles/gift-tokens.css';
 
 export function GiftCreateScreen() {
@@ -12,24 +13,34 @@ export function GiftCreateScreen() {
   const [recipientName, setRecipientName] = useState('');
   const [recipientEmail, setRecipientEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
 
     setIsSubmitting(true);
+    setError(null);
 
     try {
-      // TODO: API call to create gift box
-      // POST /api/gift/create { name, recipientName, recipientEmail, fingerprintId }
-      
-      // Mock response
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      const mockBoxId = 'box-' + Date.now();
-      
-      navigate(`/box/${mockBoxId}/invite`);
-    } catch (error) {
-      console.error('Failed to create gift box:', error);
+      const result = await giftApi.createBox({
+        name: name.trim(),
+        recipientName: recipientName.trim() || undefined,
+        recipientEmail: recipientEmail.trim() || undefined,
+        fingerprintId: fingerprintId || undefined,
+      });
+
+      if (result.success && result.data) {
+        navigate(`/box/${result.data.box.id}/invite`, { 
+          state: { inviteUrl: result.data.inviteUrl, boxName: result.data.box.name }
+        });
+      } else {
+        setError(result.error || 'Failed to create gift box');
+        setIsSubmitting(false);
+      }
+    } catch (err) {
+      console.error('Failed to create gift box:', err);
+      setError('Something went wrong. Please try again.');
       setIsSubmitting(false);
     }
   };
