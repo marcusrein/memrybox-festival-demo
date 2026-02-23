@@ -50,23 +50,6 @@ export default function DesktopBlocker({ children }: { children: React.ReactNode
         textAlign: 'center',
         marginBottom: 24,
       }}>
-        <div style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          gap: 6,
-          background: 'rgba(249,115,22,0.1)',
-          border: '1px solid rgba(249,115,22,0.25)',
-          borderRadius: 20,
-          padding: '4px 14px',
-          fontSize: 11,
-          fontWeight: 700,
-          color: '#F97316',
-          textTransform: 'uppercase' as const,
-          letterSpacing: '0.08em',
-          marginBottom: 12,
-        }}>
-          B2B Platform
-        </div>
         <h1 style={{
           fontSize: 28,
           fontWeight: 800,
@@ -74,15 +57,15 @@ export default function DesktopBlocker({ children }: { children: React.ReactNode
           margin: 0,
           letterSpacing: '-0.02em',
         }}>
-          MemryBox
+          🎁 MemryBox
         </h1>
         <p style={{
           fontSize: 14,
-          color: '#F97316',
+          color: '#A78BFA',
           margin: '4px 0 0',
           fontWeight: 500,
         }}>
-          AI-Powered Digital Experiences for Physical Objects
+          Jewelry that holds their voice
         </p>
       </div>
 

@@ -521,10 +521,10 @@ function AppContent() {
         }
       }
 
-      // Default to demo gallery for MVP demo branch
+      // Default to landing page for gift pivot
       if (!path || path === '/') {
         setNavigationState({
-          currentScreen: 'demo-gallery',
+          currentScreen: 'info',
           params: {}
         })
       }
