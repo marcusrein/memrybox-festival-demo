@@ -26,6 +26,7 @@
     "@dynamic-labs/wagmi-connector": "^4.52.1",
     "@formkit/auto-animate": "^0.9.0",
     "@phosphor-icons/react": "^2.1.10",
+    "@playwright/test": "^1.58.2",
     "@rainbow-me/rainbowkit": "^2.2.10",
     "@sentry/react": "^10.32.1",
     "@tailwindcss/line-clamp": "^0.4.4",

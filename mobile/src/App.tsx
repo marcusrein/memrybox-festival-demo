@@ -924,7 +924,8 @@ function DemoApp() {
 // Check if we're on a demo route BEFORE loading wallet providers
 function isDemoRoute(): boolean {
   const hash = window.location.hash;
-  return hash.startsWith('#/demo') || hash === '#/' || hash === '' || hash === '#';
+  // Only treat explicit /demo routes as demo - root should go to landing page
+  return hash.startsWith('#/demo');
 }
 
 function App() {

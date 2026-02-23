@@ -16,11 +16,12 @@ export default function DesktopBlocker({ children }: { children: React.ReactNode
     return () => window.removeEventListener('resize', checkIfDesktop)
   }, [])
 
-  // Check if on admin route or legal pages — render normally
+  // Check if on admin route, legal pages, or landing page — render normally (no phone frame)
   const isAdminRoute = window.location.hash.includes('/admin')
   const isLegalPage = window.location.pathname === '/privacy' || window.location.pathname === '/terms'
+  const isLandingPage = !window.location.hash || window.location.hash === '#/' || window.location.hash === '#/info'
 
-  if (!isDesktop || isAdminRoute || isLegalPage) {
+  if (!isDesktop || isAdminRoute || isLegalPage || isLandingPage) {
     return <>{children}</>
   }
 
