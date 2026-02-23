@@ -5,7 +5,6 @@ import { Camera, Plus } from '@phosphor-icons/react'
 import Layout from '../components/Layout'
 import LockedModal from '../components/LockedModal'
 import FirstScanGuideModal from '../components/FirstScanGuideModal'
-import CreditsConfirmModal from '../components/CreditsConfirmModal'
 import ShareModal from '../components/ShareModal'
 import { useAppStore } from '../services/store'
 import { api } from '../services/api'
@@ -126,7 +125,6 @@ export default function HomeScreen({ onNavigate, sharedMemryBox }: HomeScreenPro
   const [isCheckingPayment, setIsCheckingPayment] = useState(false)
   const [unusedCredits, setUnusedCredits] = useState(0)
   const [isFreeFirst, setIsFreeFirst] = useState(false)
-  const [showCreditsModal, setShowCreditsModal] = useState(false)
   // Share modal state
   const [showShareModal, setShowShareModal] = useState(false)
   const [shareModalQrId, setShareModalQrId] = useState<string | null>(null)
@@ -201,27 +199,8 @@ export default function HomeScreen({ onNavigate, sharedMemryBox }: HomeScreenPro
     loadUserMeta()
   }, [user?.address, setUserMemryBoxMeta])
 
-  // Handle Create MemryBox button
-  const handleCreateClick = async () => {
-    setIsCheckingPayment(true)
-    try {
-      const result = await api.checkPayment()
-      if (result.success && result.data?.hasUnusedPurchase) {
-        setUnusedCredits(result.data.unusedCredits || 1)
-        setIsFreeFirst(result.data.isFreeFirst || false)
-        setShowCreditsModal(true)
-      } else {
-        onNavigate('checkout')
-      }
-    } catch {
-      onNavigate('checkout')
-    } finally {
-      setIsCheckingPayment(false)
-    }
-  }
-
-  const handleCreditsConfirm = () => {
-    setShowCreditsModal(false)
+  // Handle Create MemryBox button - simplified for gift pivot
+  const handleCreateClick = () => {
     onNavigate('intent-selection')
   }
 
@@ -757,19 +736,6 @@ export default function HomeScreen({ onNavigate, sharedMemryBox }: HomeScreenPro
           onNavigate('unified-scan', { targetQrId: qrId })
         }}
         onClose={() => setShowFirstScanGuide(false)}
-      />
-
-      {/* Credits Confirmation Modal */}
-      <CreditsConfirmModal
-        isOpen={showCreditsModal}
-        credits={unusedCredits}
-        isFreeFirst={isFreeFirst}
-        onClose={() => setShowCreditsModal(false)}
-        onConfirm={handleCreditsConfirm}
-        onBuyMore={() => {
-          setShowCreditsModal(false)
-          onNavigate('checkout')
-        }}
       />
 
       {/* Share Modal */}

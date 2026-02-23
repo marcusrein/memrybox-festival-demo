@@ -1,10 +1,9 @@
 import { useState, useEffect, useMemo, useCallback, memo, useRef } from 'react'
-import { X, ChevronLeft, ChevronRight, Play, Volume2, Download, Info, Trash2, Loader2, ZoomIn, ZoomOut, Maximize2, Minimize2, RotateCcw, Pencil, Check, File, FileText, FileSpreadsheet, MessageCircle } from 'lucide-react'
+import { X, ChevronLeft, ChevronRight, Play, Volume2, Download, Info, Trash2, Loader2, ZoomIn, ZoomOut, Maximize2, Minimize2, RotateCcw, Pencil, Check, File, FileText, FileSpreadsheet } from 'lucide-react'
 import type { Memory } from '../types'
 import { formatFileSize } from '../utils/fileUtils'
 import { api } from '../services/api'
 import { useMediaDownload, getStorageKey, needsAuthDownload } from '../hooks/useMediaDownload'
-import CommentThread from './CommentThread'
 
 interface MediaViewerModalProps {
   isOpen: boolean
@@ -36,9 +35,6 @@ function MediaViewerModalComponent({ isOpen, onClose, memories, initialIndex, on
   const [editedName, setEditedName] = useState('')
   const [isSavingName, setIsSavingName] = useState(false)
   const nameInputRef = useRef<HTMLInputElement>(null)
-
-  // Comments state
-  const [showComments, setShowComments] = useState(false)
 
   // Text note editing state - notes are always in edit mode
   const [editedTextContent, setEditedTextContent] = useState('')
@@ -959,40 +955,6 @@ function MediaViewerModalComponent({ isOpen, onClose, memories, initialIndex, on
         )}
       </div>
 
-      {/* Floating Action Buttons - Fixed at bottom of screen */}
-      {!hideComments && (currentMemory.fileType === 'image' || currentMemory.fileType === 'video') && (
-        <div className="fixed bottom-6 right-6 z-40 flex items-center gap-3">
-          {/* Comments Button */}
-          <button
-            onClick={() => setShowComments(true)}
-            aria-label="View comments"
-            className="w-14 h-14 rounded-full bg-white/90 hover:bg-white text-purple-600 flex items-center justify-center shadow-xl transition-all transform hover:scale-105 active:scale-95 relative"
-            title="Comments"
-          >
-            <MessageCircle className="w-6 h-6" />
-            {/* Comment count badge */}
-            {currentMemory.commentCount && currentMemory.commentCount > 0 && (
-              <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1.5 bg-purple-500 text-white text-xs font-bold rounded-full flex items-center justify-center">
-                {currentMemory.commentCount > 99 ? '99+' : currentMemory.commentCount}
-              </span>
-            )}
-          </button>
-        </div>
-      )}
-
-      {/* Comment Thread */}
-      <CommentThread
-        isOpen={showComments}
-        onClose={() => setShowComments(false)}
-        memoryId={currentMemory.id}
-        memoryThumbnail={currentMemory.thumbnail}
-        onCommentCountChange={(count) => {
-          // Update memory's comment count for badge display
-          if (onMemoryUpdated && currentMemory) {
-            onMemoryUpdated({ ...currentMemory, commentCount: count })
-          }
-        }}
-      />
     </div>
   )
 }

@@ -72,10 +72,6 @@ vi.mock('../components/FirstScanGuideModal', () => ({
   default: () => null,
 }))
 
-vi.mock('../components/CreditsConfirmModal', () => ({
-  default: () => null,
-}))
-
 vi.mock('../components/FilterModal', () => ({
   default: () => null,
 }))

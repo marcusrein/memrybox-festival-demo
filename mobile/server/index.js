@@ -55,18 +55,11 @@ const Stripe = require('stripe')
 const stripe = process.env.STRIPE_SECRET_KEY ? new Stripe(process.env.STRIPE_SECRET_KEY) : null
 import { router as stripeRouter, initializeStripeRoutes } from './routes/stripe.js'
 
-// Import crypto escrow for ETH gifts (Dec 2025)
-const { cryptoEscrowService } = require('./services/cryptoEscrowService.cjs')
-import { router as cryptoRouter, initializeCryptoRoutes } from './routes/crypto.js'
-
 // Import ffmpeg-static for reliable video thumbnail extraction
 const ffmpegPath = require('ffmpeg-static')
 
 // Initialize Stripe routes with dependencies
 initializeStripeRoutes(stripe, dbService)
-
-// Initialize crypto routes with dependencies
-initializeCryptoRoutes(cryptoEscrowService, dbService)
 
 // Lazy-load vector store, GCS, and product search for object operations
 let vectorStore = null
@@ -1421,10 +1414,6 @@ app.use('/api/mobile', authenticate);
 // Routes handle their own auth internally - some endpoints are public (status, payment-status)
 // while others require authentication (create-checkout-session, mark-used)
 app.use('/api', stripeRouter)
-
-// Mount crypto gift routes (Dec 2025)
-// Handles ETH gift deposits, claims, and status checks
-app.use('/api', cryptoRouter)
 
 // Create uploads and qr-codes directories if they don't exist
 if (!fs.existsSync('uploads')) {

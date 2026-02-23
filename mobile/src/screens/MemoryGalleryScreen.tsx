@@ -14,7 +14,6 @@ import TestScanPromptModal from '../components/TestScanPromptModal'
 import { formatBytes } from '../components/StorageUsageBar'
 import WelcomeMessagePlayer from '../components/WelcomeMessagePlayer'
 import WelcomeMessageRecorder from '../components/WelcomeMessageRecorder'
-import CryptoClaimModal from '../components/CryptoClaimModal'
 // Tag editing moved to HomeScreen bulk edit mode
 import IndexingProgressModal from '../components/IndexingProgressModal'
 import SlideshowModal from '../components/SlideshowModal'
@@ -743,10 +742,6 @@ export default function MemoryGalleryScreen({ qrId, isNewlyCreated = false, isRe
 
   // Test scan prompt state: shown when sharing unverified object-triggered MemryBox
   const [showTestScanPrompt, setShowTestScanPrompt] = useState(false)
-
-  // Crypto claim modal state
-  const [showCryptoClaimModal, setShowCryptoClaimModal] = useState(false)
-  const [selectedCryptoMemory, setSelectedCryptoMemory] = useState<Memory | null>(null)
 
   // Tag management moved to HomeScreen bulk edit mode
 
@@ -2405,30 +2400,8 @@ export default function MemoryGalleryScreen({ qrId, isNewlyCreated = false, isRe
     } else if (memory.fileName?.endsWith('.link')) {
       // Open link in new tab
       openLinkInNewTab(memory)
-    } else if (memory.fileType === 'crypto' && memory.cryptoGift) {
-      // Open crypto claim modal for crypto gifts
-      setSelectedCryptoMemory(memory)
-      setShowCryptoClaimModal(true)
     } else {
       handleMemoryTap(memory)
-    }
-  }
-
-  // Handle crypto gift claimed - update the memory in state
-  const handleCryptoClaimed = (claimTxHash: string) => {
-    if (selectedCryptoMemory) {
-      setMemories(prev => prev.map(m =>
-        m.id === selectedCryptoMemory.id && m.cryptoGift
-          ? {
-              ...m,
-              cryptoGift: {
-                ...m.cryptoGift,
-                status: 'claimed' as const,
-                claimTxHash
-              }
-            }
-          : m
-      ))
     }
   }
 
@@ -4049,22 +4022,6 @@ export default function MemoryGalleryScreen({ qrId, isNewlyCreated = false, isRe
               setShowDeleteConfirm(true)
             }}
           />
-
-          {/* Crypto Claim Modal */}
-          {selectedCryptoMemory && selectedCryptoMemory.cryptoGift && (
-            <CryptoClaimModal
-              isOpen={showCryptoClaimModal}
-              memory={selectedCryptoMemory}
-              cryptoGift={selectedCryptoMemory.cryptoGift}
-              qrId={qrId}
-              currentUserAddress={user?.address}
-              onClose={() => {
-                setShowCryptoClaimModal(false)
-                setSelectedCryptoMemory(null)
-              }}
-              onClaimed={handleCryptoClaimed}
-            />
-          )}
 
           {/* Add Memory Modal */}
           <AddMemoryModal
