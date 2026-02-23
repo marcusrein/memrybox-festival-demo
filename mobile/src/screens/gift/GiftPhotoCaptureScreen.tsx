@@ -9,13 +9,12 @@ export function GiftPhotoCaptureScreen() {
   const navigate = useNavigate();
   const location = useLocation();
   
-  // Get gift details and payment info from navigation state
+  // Get gift details from navigation state
   const { 
     name, 
     recipientName, 
     recipientEmail, 
-    paymentSessionId,
-    paymentVerified,
+    paymentMocked,
     // If returning from confirm screen with existing photos
     initialPhotos
   } = location.state || {};
@@ -26,13 +25,13 @@ export function GiftPhotoCaptureScreen() {
     photos: CapturedPhoto[];
   }>({ capturedCount: 0, hasMinimumPhotos: false, photos: [] });
 
-  // Redirect if no payment info
+  // Redirect if no gift name
   useEffect(() => {
-    if (!paymentSessionId && !initialPhotos) {
-      console.warn('No payment session, redirecting to create');
+    if (!name && !initialPhotos) {
+      console.warn('No gift name, redirecting to create');
       navigate('/create', { replace: true });
     }
-  }, [paymentSessionId, initialPhotos, navigate]);
+  }, [name, initialPhotos, navigate]);
 
   const handleComplete = (photos: CapturedPhoto[]) => {
     // Navigate to confirm screen with all data
@@ -41,8 +40,7 @@ export function GiftPhotoCaptureScreen() {
         name,
         recipientName,
         recipientEmail,
-        paymentSessionId,
-        paymentVerified,
+        paymentMocked,
         photos
       }
     });

@@ -21,13 +21,13 @@ export function GiftConfirmScreen() {
     name, 
     recipientName, 
     recipientEmail, 
-    paymentSessionId,
+    paymentMocked,
     photos = []
   } = location.state || {} as {
     name: string;
     recipientName?: string;
     recipientEmail?: string;
-    paymentSessionId: string;
+    paymentMocked?: boolean;
     photos: CapturedPhoto[];
   };
 
@@ -81,19 +81,15 @@ export function GiftConfirmScreen() {
         recipientName: recipientName || undefined,
         recipientEmail: recipientEmail || undefined,
         objectId, // Link to Vision API object
-        paymentSessionId, // For verification
+        // paymentSessionId skipped - using mocked payment for now
       });
 
       if (!createResponse.success || !createResponse.data) {
         throw new Error(createResponse.error || 'Failed to create gift box');
       }
 
-      // Step 3: Mark payment as used
+      // Payment mocked - skip markPaymentUsed
       setProgress('Finalizing...');
-      await api.markPaymentUsed();
-
-      // Clear pending gift from session storage
-      sessionStorage.removeItem('pendingGift');
 
       // Success! Navigate to invite screen
       navigate(`/box/${createResponse.data.box.id}/invite`, {
@@ -119,7 +115,7 @@ export function GiftConfirmScreen() {
         name,
         recipientName,
         recipientEmail,
-        paymentSessionId,
+        paymentMocked,
         initialPhotos: photos
       }
     });

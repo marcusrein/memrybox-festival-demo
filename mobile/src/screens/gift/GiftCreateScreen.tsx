@@ -18,12 +18,13 @@ export function GiftCreateScreen() {
     e.preventDefault();
     if (!name.trim()) return;
 
-    // Navigate to checkout with gift details
-    navigate('/checkout', {
+    // Skip payment for now - go straight to photos
+    navigate('/photos', {
       state: {
         name: name.trim(),
         recipientName: recipientName.trim() || undefined,
         recipientEmail: recipientEmail.trim() || undefined,
+        paymentMocked: true, // TODO: Add real Stripe later
       }
     });
   };
@@ -118,7 +119,7 @@ export function GiftCreateScreen() {
                 disabled={!name.trim()}
                 className="gift-btn gift-btn-primary w-full disabled:opacity-50 flex items-center justify-center gap-2"
               >
-                Continue to Payment
+                Continue to Photos
                 <ArrowRight size={20} />
               </button>
             </form>
