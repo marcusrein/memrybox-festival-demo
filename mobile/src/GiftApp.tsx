@@ -3,6 +3,10 @@ import {
   GiftLandingScreen,
   GiftScanScreen,
   GiftCreateScreen,
+  GiftCheckoutScreen,
+  GiftCheckoutSuccessScreen,
+  GiftPhotoCaptureScreen,
+  GiftConfirmScreen,
   GiftInviteScreen,
   GiftContributeScreen,
   GiftManageScreen,
@@ -17,7 +21,13 @@ export default function GiftApp() {
         {/* Public routes */}
         <Route path="/" element={<GiftLandingScreen />} />
         <Route path="/scan" element={<GiftScanScreen />} />
+        
+        {/* Gift creation flow */}
         <Route path="/create" element={<GiftCreateScreen />} />
+        <Route path="/checkout" element={<GiftCheckoutScreen />} />
+        <Route path="/checkout-success" element={<GiftCheckoutSuccessScreen />} />
+        <Route path="/photos" element={<GiftPhotoCaptureScreen />} />
+        <Route path="/confirm" element={<GiftConfirmScreen />} />
         
         {/* Box management (requires auth eventually) */}
         <Route path="/box/:id" element={<GiftManageScreen />} />

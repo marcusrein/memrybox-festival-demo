@@ -68,12 +68,16 @@ class GiftApiService {
 
   /**
    * Create a new gift box
+   * @param params.objectId - Vision API object ID for recognition
+   * @param params.paymentSessionId - Stripe payment session for verification
    */
   async createBox(params: {
     name: string;
     recipientName?: string;
     recipientEmail?: string;
     fingerprintId?: string;
+    objectId?: string;
+    paymentSessionId?: string;
   }): Promise<ApiResponse<{ box: GiftBox; inviteUrl: string }>> {
     return this.request('/boxes', {
       method: 'POST',

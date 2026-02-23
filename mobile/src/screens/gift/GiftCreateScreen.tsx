@@ -1,48 +1,31 @@
 import { useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
-import { ArrowLeft, Gift } from 'lucide-react';
-import { giftApi } from '../../services/giftApi';
+import { ArrowLeft, Gift, ArrowRight } from 'lucide-react';
 import '../../styles/gift-tokens.css';
 
 export function GiftCreateScreen() {
   const navigate = useNavigate();
   const location = useLocation();
-  const fingerprintId = location.state?.fingerprintId;
+  
+  // Restore form data if returning from checkout
+  const savedState = location.state || {};
 
-  const [name, setName] = useState('');
-  const [recipientName, setRecipientName] = useState('');
-  const [recipientEmail, setRecipientEmail] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [name, setName] = useState(savedState.name || '');
+  const [recipientName, setRecipientName] = useState(savedState.recipientName || '');
+  const [recipientEmail, setRecipientEmail] = useState(savedState.recipientEmail || '');
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) return;
 
-    setIsSubmitting(true);
-    setError(null);
-
-    try {
-      const result = await giftApi.createBox({
+    // Navigate to checkout with gift details
+    navigate('/checkout', {
+      state: {
         name: name.trim(),
         recipientName: recipientName.trim() || undefined,
         recipientEmail: recipientEmail.trim() || undefined,
-        fingerprintId: fingerprintId || undefined,
-      });
-
-      if (result.success && result.data) {
-        navigate(`/box/${result.data.box.id}/invite`, { 
-          state: { inviteUrl: result.data.inviteUrl, boxName: result.data.box.name }
-        });
-      } else {
-        setError(result.error || 'Failed to create gift box');
-        setIsSubmitting(false);
       }
-    } catch (err) {
-      console.error('Failed to create gift box:', err);
-      setError('Something went wrong. Please try again.');
-      setIsSubmitting(false);
-    }
+    });
   };
 
   return (
@@ -132,10 +115,11 @@ export function GiftCreateScreen() {
 
               <button
                 type="submit"
-                disabled={!name.trim() || isSubmitting}
-                className="gift-btn gift-btn-primary w-full disabled:opacity-50"
+                disabled={!name.trim()}
+                className="gift-btn gift-btn-primary w-full disabled:opacity-50 flex items-center justify-center gap-2"
               >
-                {isSubmitting ? 'Creating...' : 'Continue to Payment'}
+                Continue to Payment
+                <ArrowRight size={20} />
               </button>
             </form>
           </div>

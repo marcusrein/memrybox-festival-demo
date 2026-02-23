@@ -1,6 +1,10 @@
 export { GiftLandingScreen } from './GiftLandingScreen';
 export { GiftScanScreen } from './GiftScanScreen';
 export { GiftCreateScreen } from './GiftCreateScreen';
+export { GiftCheckoutScreen } from './GiftCheckoutScreen';
+export { GiftCheckoutSuccessScreen } from './GiftCheckoutSuccessScreen';
+export { GiftPhotoCaptureScreen } from './GiftPhotoCaptureScreen';
+export { GiftConfirmScreen } from './GiftConfirmScreen';
 export { GiftInviteScreen } from './GiftInviteScreen';
 export { GiftContributeScreen } from './GiftContributeScreen';
 export { GiftManageScreen } from './GiftManageScreen';
