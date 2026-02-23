@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route } from 'react-router-dom';
 import {
   GiftLandingScreen,
   GiftScanScreen,
@@ -10,8 +10,9 @@ import {
 } from './screens/gift';
 
 export default function GiftApp() {
+  // HashRouter so routes work with gift.html entry point
   return (
-    <BrowserRouter basename="/gift">
+    <HashRouter>
       <Routes>
         {/* Public routes */}
         <Route path="/" element={<GiftLandingScreen />} />
@@ -28,6 +29,6 @@ export default function GiftApp() {
         {/* Reveal experience */}
         <Route path="/reveal/:id" element={<GiftRevealScreen />} />
       </Routes>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
